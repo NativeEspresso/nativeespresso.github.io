@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NativeEspresso — Brand Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0805; --surface:#171009; --overlay:#20160c; --scrim:rgba(8,5,3,.8);
+  --ink:#F4EDE4; --muted:#b9a88f; --line:rgba(185,168,143,.18);
+  --crema:#E0821F; --crema-hi:#FFC46B; --deep:#B4560F;
+  --cyan:#35E0FF; --green:#a3e635; --amber:#fbbf24; --red:#f4511e;
+  --nav:64px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--crema) var(--surface)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--surface)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--crema-hi),var(--deep));border-radius:8px;border:2px solid var(--surface)}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(var(--cyan),var(--crema))}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden;
+  background-image:radial-gradient(900px 480px at 88% -8%,rgba(224,130,31,.16),transparent 60%),
+  radial-gradient(800px 460px at -8% 40%,rgba(53,224,255,.08),transparent 60%),
+  radial-gradient(700px 420px at 55% 108%,rgba(180,86,15,.12),transparent 60%)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:99;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:var(--cyan)}
+h1,h2,h3{font-family:"Space Grotesk",system-ui;line-height:1.12}
+.mono{font-family:"JetBrains Mono",monospace}
+.wrap{width:min(1240px,94%);margin-inline:auto}
+/* top bar */
+.bar{position:fixed;inset:0 0 auto;z-index:50;height:var(--nav);display:flex;align-items:center;
+  background:rgba(13,8,5,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar-in{display:flex;align-items:center;gap:14px;width:min(1240px,94%);margin-inline:auto}
+.bar svg{width:30px;height:30px;flex:none}
+.bar b{font-family:"Space Grotesk";font-size:1.02rem}
+.bar .chip{margin-left:auto;font:600 .68rem "JetBrains Mono";letter-spacing:.14em;color:var(--cyan);
+  border:1px solid rgba(53,224,255,.35);border-radius:999px;padding:5px 12px;text-transform:uppercase}
+/* hero */
+.hero{padding:calc(var(--nav) + 46px) 0 26px}
+.kicker{font:600 .74rem "JetBrains Mono";letter-spacing:.2em;text-transform:uppercase;color:var(--crema-hi)}
+.hero h1{font-size:clamp(2rem,4.6vw,3.4rem);margin:.3em 0 .35em}
+.hero h1 em{font-style:normal;background:linear-gradient(92deg,var(--crema-hi),var(--crema) 55%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:70ch}
+.specs{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.specs span{font:600 .7rem "JetBrains Mono";color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--surface)}
+.rise{opacity:0;transform:translateY(18px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--d)*.1s)}
+@keyframes rise{to{opacity:1;transform:none}}
+/* studio layout */
+.studio{display:grid;grid-template-columns:1.55fr 1fr;gap:22px;align-items:start;padding-bottom:34px}
+.stage{border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:18px;position:relative}
+.stage svg.preview{display:block;width:100%;height:auto;border-radius:12px}
+.stage canvas{display:block;width:100%;height:auto;border-radius:12px;margin-top:14px}
+.stage .cap{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font:600 .68rem "JetBrains Mono";color:var(--muted);letter-spacing:.08em}
+/* console */
+.console{position:sticky;top:calc(var(--nav) + 16px);border:1px solid var(--line);border-radius:18px;background:var(--overlay);padding:20px;display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - var(--nav) - 32px);overflow:auto;scrollbar-width:thin}
+.console h2{font-size:.8rem;font-family:"JetBrains Mono";letter-spacing:.16em;text-transform:uppercase;color:var(--crema-hi)}
+.ctl{display:flex;flex-direction:column;gap:6px;font-size:.84rem;color:var(--muted)}
+.ctl .lab{display:flex;justify-content:space-between}
+.ctl output{color:var(--ink);font-family:"JetBrains Mono";font-size:.76rem}
+select{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:600 .86rem Inter}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;cursor:pointer;
+  background:linear-gradient(90deg,var(--deep),var(--crema) 45%,var(--cyan))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:var(--ink);border:3px solid var(--crema);box-shadow:0 0 10px rgba(224,130,31,.6);transition:transform .15s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.15)}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:var(--ink);border:3px solid var(--crema)}
+.tgl{display:flex;align-items:center;gap:10px;font-size:.86rem;color:var(--ink);cursor:pointer}
+.tgl input{position:absolute;opacity:0}
+.tgl i{width:38px;height:21px;border-radius:999px;background:var(--surface);border:1px solid var(--line);position:relative;transition:.25s;flex:none}
+.tgl i::after{content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:var(--muted);transition:.25s}
+.tgl input:checked+i{background:linear-gradient(90deg,var(--crema),var(--deep));border-color:transparent}
+.tgl input:checked+i::after{left:19px;background:#fff}
+.tgl input:focus-visible+i{outline:2px solid var(--cyan);outline-offset:2px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:11px;padding:10px 12px;font:600 .82rem Inter;cursor:pointer;transition:transform .15s,background .2s,box-shadow .2s}
+button:hover{transform:translateY(-2px);background:#2a1c10}
+button:active{transform:scale(.97)}
+button:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+button.pri{grid-column:1/-1;background:linear-gradient(92deg,var(--crema-hi),var(--crema));color:#20140a;border:0;box-shadow:0 6px 22px rgba(224,130,31,.3)}
+button.pri:hover{box-shadow:0 10px 30px rgba(224,130,31,.45)}
+button.ok{background:rgba(163,230,53,.15);border-color:rgba(163,230,53,.5);color:var(--green)}
+.exports{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.exports button{font:600 .72rem "JetBrains Mono"}
+.note{font:400 .68rem/1.5 "JetBrains Mono";color:var(--muted)}
+/* map + footer */
+.map{padding:10px 0 46px}
+.map h2{font-size:1.3rem;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:.86rem}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}
+th{font:600 .7rem "JetBrains Mono";letter-spacing:.12em;text-transform:uppercase;color:var(--crema-hi)}
+td{color:var(--muted)} td:first-child{color:var(--ink);font-family:"JetBrains Mono";font-size:.78rem}
+footer{border-top:1px solid var(--line);padding:22px 0 30px;color:var(--muted);font:400 .74rem "JetBrains Mono"}
+@media (max-width:980px){
+  .studio{grid-template-columns:1fr}
+  .console{position:static;max-height:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <svg viewBox="0 0 512 512" aria-hidden="true"><g transform="translate(-14,7)"><path d="M136 252 A120 120 0 0 0 376 252 Z" fill="#E0821F"/><rect x="124" y="236" width="264" height="16" rx="8" fill="#FFC46B"/><path d="M380 268 A40 40 0 0 1 380 348" fill="none" stroke="#E0821F" stroke-width="20" stroke-linecap="round"/><rect x="150" y="396" width="212" height="14" rx="7" fill="#B4560F"/><path d="M286 88 L214 238 L252 238 L218 344 L306 204 L266 204 L312 88 Z" fill="#0d0805"/></g></svg>
+  <b>NativeEspresso</b><span class="chip">Brand studio</span>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="kicker rise" style="--d:0">The Extracted Shot · mark v2</p>
+    <h1 class="rise" style="--d:1">Same mark. <em>Properly staged.</em></h1>
+    <p class="rise" style="--d:2">The bolt stays cut from the crema — energy extracted, never bolted on. What changes is the room around it: a crema key light, a cyan rim, circuit-trace depth, grain, vignette and a contact shadow under the saucer. Steer every layer live; every export carries exactly what you see.</p>
+    <div class="specs rise" style="--d:3"><span>512 GRID</span><span>2-TONE + GRADIENT</span><span>NEGATIVE-SPACE BOLT</span><span>READS AT 64 PX</span><span>SVG + PNG</span></div>
+  </section>
+
+  <section class="studio">
+    <div class="stage rise" style="--d:4">
+      <div id="preview"></div>
+      <canvas id="hprev" width="1024" height="500" aria-label="Header lockup preview"></canvas>
+      <div class="cap"><span id="capState">SPOTLIGHT · CREMA · FULL-BLEED</span><span>GUIDES = PREVIEW ONLY</span></div>
+    </div>
+
+    <aside class="console rise" style="--d:5" aria-label="Brand controls">
+      <h2>Stage controls</h2>
+      <label class="ctl"><span class="lab">Background</span>
+        <select id="bg"><option value="spotlight">Studio spotlight</option><option value="mesh">Signal mesh</option><option value="circuit">Circuit grid</option><option value="roast">Roast gradient</option><option value="flat">Flat espresso</option><option value="transparent">Transparent</option></select></label>
+      <label class="ctl"><span class="lab">Palette</span>
+        <select id="theme"><option value="original">Crema original</option><option value="cyan">Cyan roast</option><option value="mono">Mono cream</option><option value="ember">Ember</option></select></label>
+      <label class="ctl"><span class="lab">Container</span>
+        <select id="container"><option value="full">Full-bleed square</option><option value="rounded">Rounded square</option><option value="circle">Circle</option></select></label>
+      <label class="ctl"><span class="lab">Mark scale <output id="vScale">80%</output></span><input type="range" id="scale" min="60" max="100" value="80"></label>
+      <label class="ctl"><span class="lab">Light angle <output id="vAngle">315°</output></span><input type="range" id="angle" min="0" max="360" value="315"></label>
+      <label class="ctl"><span class="lab">Glow <output id="vGlow">40%</output></span><input type="range" id="glow" min="0" max="100" value="40"></label>
+      <label class="ctl"><span class="lab">Grain <output id="vGrain">20%</output></span><input type="range" id="grain" min="0" max="100" value="20"></label>
+      <label class="ctl"><span class="lab">Vignette <output id="vVig">50%</output></span><input type="range" id="vig" min="0" max="100" value="50"></label>
+      <label class="tgl"><input type="checkbox" id="ring"><i></i>Signal ring</label>
+      <label class="tgl"><input type="checkbox" id="guides"><i></i>Grid &amp; safe-area guides</label>
+      <div class="btns">
+        <button class="pri" id="rand">Randomize stage</button>
+        <button id="reset">Reset</button>
+        <button id="copy">Copy SVG</button>
+        <button id="dlsvg" style="grid-column:1/-1">Download SVG (current state)</button>
+      </div>
+      <h2>Export PNG</h2>
+      <div class="exports">
+        <button data-w="512" data-h="512" data-mode="icon">icon 512</button>
+        <button data-w="1024" data-h="1024" data-mode="icon">icon 1024</button>
+        <button data-w="500" data-h="500" data-mode="icon">avatar 500</button>
+        <button data-w="64" data-h="64" data-mode="icon">favicon 64</button>
+        <button data-w="1024" data-h="500" data-mode="header">header 1024×500</button>
+        <button data-w="1280" data-h="640" data-mode="header">social 1280×640</button>
+      </div>
+      <p class="note">PNG/SVG exports include every stage setting except guides. Header text uses Space Grotesk + JetBrains Mono once fonts load; system fallback otherwise.</p>
+    </aside>
+  </section>
+
+  <section class="map">
+    <h2>Where each file goes</h2>
+    <table>
+      <tr><th>File</th><th>Destination</th></tr>
+      <tr><td>icon-512.png</td><td>Play Console developer/app icon slot</td></tr>
+      <tr><td>avatar-500.png</td><td>GitHub org → Settings → Profile picture</td></tr>
+      <tr><td>header-1024x500.png</td><td>Play Console header / feature-graphic slot</td></tr>
+      <tr><td>social-1280x640.png</td><td>GitHub org → Settings → Social preview</td></tr>
+      <tr><td>mark.svg</td><td>Website favicon / nav mark, README, docs</td></tr>
+    </table>
+  </section>
+</main>
+<footer><div class="wrap">NativeEspresso · native performance, espresso energy · studio renders locally, nothing uploaded</div></footer>
+
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const THEMES = {
+  original:{bg:"#140D08",stops:["#FFC46B","#E0821F","#B4560F"],deep:"#B4560F",accent:"#35E0FF",glow:"#E0821F",ink:"#F4EDE4"},
+  cyan:{bg:"#061019",stops:["#9FF4FF","#35E0FF","#0E7C99"],deep:"#0E7C99",accent:"#FFC46B",glow:"#35E0FF",ink:"#EAF9FF"},
+  mono:{bg:"#0B0B0C",stops:["#F7F1E6","#C9BFAF","#8A8072"],deep:"#8A8072",accent:"#C9BFAF",glow:"#F7F1E6",ink:"#F7F1E6"},
+  ember:{bg:"#1A0906",stops:["#FFB25E","#F4511E","#B3261E"],deep:"#B3261E",accent:"#FFD166",glow:"#F4511E",ink:"#FFF0E6"}
+};
+const DEF = {bg:"spotlight",theme:"original",container:"full",scale:80,angle:315,glow:40,grain:20,vig:50,ring:false,guides:false};
+const S = {...DEF};
+
+const MARK = t => `<g transform="translate(-14,7)">
+<path d="M136 252 A120 120 0 0 0 376 252 Z" fill="url(#crema)"/>
+<rect x="124" y="236" width="264" height="16" rx="8" fill="url(#crema)"/>
+<path d="M380 268 A40 40 0 0 1 380 348" fill="none" stroke="url(#crema)" stroke-width="20" stroke-linecap="round"/>
+<rect x="150" y="396" width="212" height="14" rx="7" fill="${t.deep}"/>
+<rect x="150" y="282" width="54" height="10" rx="5" fill="${t.bg}"/>
+<rect x="162" y="306" width="42" height="10" rx="5" fill="${t.bg}"/>
+<path d="M286 88 L214 238 L252 238 L218 344 L306 204 L266 204 L312 88 Z" fill="${t.bg}"/>
+<ellipse cx="256" cy="418" rx="118" ry="12" fill="#000" opacity=".42" filter="url(#soft)"/>
+</g>`;
+
+function buildSVG(w,h,mode,guides){
+  const t = THEMES[S.theme];
+  const a = S.angle*Math.PI/180;
+  const kx = .5+Math.cos(a)*.42, ky = .5+Math.sin(a)*.42;
+  const rx = .5-Math.cos(a)*.46, ry = .5-Math.sin(a)*.46;
+  const P = [];
+  P.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">`);
+  P.push(`<defs>
+<linearGradient id="crema" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.stops[0]}"/><stop offset=".55" stop-color="${t.stops[1]}"/><stop offset="1" stop-color="${t.stops[2]}"/></linearGradient>
+<radialGradient id="key" cx="${kx}" cy="${ky}" r=".75"><stop offset="0" stop-color="${t.glow}" stop-opacity=".34"/><stop offset="1" stop-color="${t.glow}" stop-opacity="0"/></radialGradient>
+<radialGradient id="rim" cx="${rx}" cy="${ry}" r=".7"><stop offset="0" stop-color="${t.accent}" stop-opacity=".2"/><stop offset="1" stop-color="${t.accent}" stop-opacity="0"/></radialGradient>
+<radialGradient id="mid" cx=".5" cy="1.05" r=".8"><stop offset="0" stop-color="${t.deep}" stop-opacity=".26"/><stop offset="1" stop-color="${t.deep}" stop-opacity="0"/></radialGradient>
+<radialGradient id="vig" cx=".5" cy=".5" r=".72"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="${(S.vig*.0068).toFixed(3)}"/></radialGradient>
+<linearGradient id="roast" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${t.bg}"/><stop offset="1" stop-color="#2A1608"/></linearGradient>
+<linearGradient id="wave" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${t.accent}"/><stop offset=".55" stop-color="${t.stops[1]}"/><stop offset="1" stop-color="${t.stops[0]}"/></linearGradient>
+<filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
+<filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="0" stdDeviation="${(S.glow*.16).toFixed(2)}" flood-color="${t.glow}" flood-opacity="${(S.glow*.006).toFixed(3)}"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+<pattern id="circ" width="150" height="150" patternUnits="userSpaceOnUse"><path d="M10 150 V96 L46 60 H96 M150 40 H104 L74 70 V150 M20 20 H60 L84 44" fill="none" stroke="${t.accent}" stroke-opacity=".07" stroke-width="1.4"/><circle cx="96" cy="60" r="2.4" fill="${t.accent}" fill-opacity=".12"/><circle cx="74" cy="70" r="2.4" fill="${t.stops[0]}" fill-opacity=".12"/><circle cx="60" cy="20" r="2" fill="${t.accent}" fill-opacity=".1"/></pattern>
+<clipPath id="clip">${S.container==="circle"?`<circle cx="${w/2}" cy="${h/2}" r="${Math.min(w,h)/2}"/>`:`<rect width="${w}" height="${h}" rx="${S.container==="rounded"?Math.min(w,h)*.22:0}"/>`}</clipPath>
+</defs>`);
+  if (S.bg!=="transparent"){
+    P.push(`<g clip-path="url(#clip)">`);
+    P.push(`<rect width="${w}" height="${h}" fill="${S.bg==="roast"?"url(#roast)":t.bg}"/>`);
+    if (S.bg!=="flat"){
+      P.push(`<rect width="${w}" height="${h}" fill="url(#key)"/>`);
+      P.push(`<rect width="${w}" height="${h}" fill="url(#rim)"/>`);
+      if (S.bg==="mesh") P.push(`<rect width="${w}" height="${h}" fill="url(#mid)"/>`);
+      if (S.bg==="circuit") P.push(`<rect width="${w}" height="${h}" fill="url(#circ)"/>`);
+    }
+    P.push(`<rect width="${w}" height="${h}" fill="url(#vig)"/>`);
+    if (S.grain>0) P.push(`<rect width="${w}" height="${h}" filter="url(#grain)" opacity="${(S.grain*.0016).toFixed(3)}" style="mix-blend-mode:overlay"/>`);
+    if (S.ring){
+      const inset=Math.min(w,h)*.045;
+      P.push(S.container==="circle"
+        ? `<circle cx="${w/2}" cy="${h/2}" r="${Math.min(w,h)/2-inset}" fill="none" stroke="${t.accent}" stroke-opacity=".65" stroke-width="${Math.min(w,h)*.012}"/>`
+        : `<rect x="${inset}" y="${inset}" width="${w-2*inset}" height="${h-2*inset}" rx="${S.container==="rounded"?Math.min(w,h)*.18:0}" fill="none" stroke="${t.accent}" stroke-opacity=".65" stroke-width="${Math.min(w,h)*.012}"/>`);
+    }
+    P.push(`</g>`);
+  }
+  if (mode==="icon"){
+    const size = w*S.scale/100, m=(w-size)/2;
+    P.push(`<g transform="translate(${m},${m}) scale(${size/512})" filter="url(#glow)">${MARK(t)}</g>`);
+    if (guides){
+      let g=`<g stroke="${t.accent}" stroke-opacity=".16" stroke-width="1.5" fill="none">`;
+      for(let i=1;i<8;i++){const p=w*i/8;g+=`<line x1="${p}" y1="0" x2="${p}" y2="${h}"/><line x1="0" y1="${p}" x2="${w}" y2="${p}"/>`;}
+      g+=`<circle cx="${w/2}" cy="${h/2}" r="${w*.4}"/><line x1="${w/2-24}" y1="${h/2}" x2="${w/2+24}" y2="${h/2}"/><line x1="${w/2}" y1="${h/2-24}" x2="${w/2}" y2="${h/2+24}"/></g>`;
+      P.push(g);
+    }
+  } else {
+    const size=h*.62*S.scale/100, mx=w*.055+(h*.62-size)/2, my=h*.17+(h*.62-size)/2;
+    P.push(`<g transform="translate(${mx},${my}) scale(${size/512})" filter="url(#glow)">${MARK(t)}</g>`);
+    let pts="";
+    for(let i=0;i<=w;i+=3){const u=i/w,env=Math.pow(Math.sin(u*Math.PI*7),2)*.8+.15;
+      pts+=`${i},${(h*.88+Math.sin(u*90)*Math.sin(u*23+1.7)*env*h*.05).toFixed(1)} `;}
+    P.push(`<polyline points="${pts}" fill="none" stroke="url(#wave)" stroke-width="${Math.max(1.5,h*.004)}"/>`);
+  }
+  P.push(`</svg>`);
+  return P.join("");
+}
+
+/* ---- live preview ---- */
+let queued=false;
+function render(){
+  if(queued) return; queued=true;
+  requestAnimationFrame(()=>{queued=false;
+    $("preview").innerHTML = buildSVG(1024,1024,"icon",S.guides);
+    $("capState").textContent = `${S.bg.toUpperCase()} · ${S.theme.toUpperCase()} · ${S.container.toUpperCase()}`;
+    renderHeader($("hprev"),1024,500);
+  });
+}
+const fontsReady = Promise.all([
+  document.fonts.load('700 84px "Space Grotesk"'),
+  document.fonts.load('600 26px "JetBrains Mono"')
+]).catch(()=>{});
+function raster(svg,w,h){
+  return new Promise((res,rej)=>{
+    const url=URL.createObjectURL(new Blob([svg],{type:"image/svg+xml"}));
+    const im=new Image();
+    im.onload=()=>{const c=document.createElement("canvas");c.width=w;c.height=h;
+      c.getContext("2d").drawImage(im,0,0,w,h);URL.revokeObjectURL(url);res(c);};
+    im.onerror=e=>{URL.revokeObjectURL(url);rej(e);};
+    im.src=url;
+  });
+}
+async function renderHeader(canvas,w,h){
+  try{
+    await fontsReady;
+    const c=await raster(buildSVG(w,h,"header",false),w,h);
+    const x=c.getContext("2d"), t=THEMES[S.theme];
+    x.fillStyle=t.ink; x.font=`700 ${h*.164}px "Space Grotesk", system-ui`;
+    x.fillText("NativeEspresso", w*.375, h*.50);
+    x.fillStyle=t.accent; x.font=`600 ${h*.052}px "JetBrains Mono", monospace`;
+    x.fillText("Native performance. Espresso energy.", w*.378, h*.60);
+    const d=canvas.getContext("2d"); d.clearRect(0,0,w,h); d.drawImage(c,0,0);
+  }catch(e){/* preview stays as-is */}
+}
+
+/* ---- controls ---- */
+const binds=[["bg","bg"],["theme","theme"],["container","container"]];
+for(const [id,key] of binds) $(id).addEventListener("change",()=>{S[key]=$(id).value;render();});
+for(const [id,key,out,fmt] of [["scale","scale","vScale",v=>v+"%"],["angle","angle","vAngle",v=>v+"°"],["glow","glow","vGlow",v=>v+"%"],["grain","grain","vGrain",v=>v+"%"],["vig","vig","vVig",v=>v+"%"]]){
+  $(id).addEventListener("input",()=>{S[key]=+$(id).value;$(out).textContent=fmt($(id).value);render();});
+}
+for(const [id,key] of [["ring","ring"],["guides","guides"]]) $(id).addEventListener("change",()=>{S[key]=$(id).checked;render();});
+function syncUI(){
+  $("bg").value=S.bg;$("theme").value=S.theme;$("container").value=S.container;
+  $("scale").value=S.scale;$("angle").value=S.angle;$("glow").value=S.glow;$("grain").value=S.grain;$("vig").value=S.vig;
+  $("vScale").textContent=S.scale+"%";$("vAngle").textContent=S.angle+"°";$("vGlow").textContent=S.glow+"%";$("vGrain").textContent=S.grain+"%";$("vVig").textContent=S.vig+"%";
+  $("ring").checked=S.ring;$("guides").checked=S.guides;
+}
+$("reset").addEventListener("click",()=>{Object.assign(S,DEF);syncUI();render();flash($("reset"),"Reset ✓");});
+$("rand").addEventListener("click",()=>{
+  const pick=a=>a[Math.random()*a.length|0];
+  S.bg=pick(["spotlight","mesh","circuit","roast"]);S.theme=pick(Object.keys(THEMES));
+  S.container=pick(["full","rounded","circle"]);S.scale=68+Math.random()*28|0;
+  S.angle=Math.random()*360|0;S.glow=15+Math.random()*60|0;S.grain=8+Math.random()*35|0;
+  S.vig=25+Math.random()*50|0;S.ring=Math.random()>.6;syncUI();render();
+});
+function flash(btn,msg){const old=btn.textContent;btn.textContent=msg;btn.classList.add("ok");
+  setTimeout(()=>{btn.textContent=old;btn.classList.remove("ok");},1200);}
+$("copy").addEventListener("click",async()=>{
+  const svg=buildSVG(1024,1024,"icon",false);
+  try{await navigator.clipboard.writeText(svg);flash($("copy"),"Copied ✓");}
+  catch(e){const ta=document.createElement("textarea");ta.value=svg;document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");flash($("copy"),"Copied ✓");}catch(_){flash($("copy"),"Use download");}
+    ta.remove();}
+});
+function save(canvas,name){canvas.toBlob(b=>{const a=document.createElement("a");
+  a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);},"image/png");}
+$("dlsvg").addEventListener("click",()=>{
+  const svg=buildSVG(1024,1024,"icon",false);
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([svg],{type:"image/svg+xml"}));
+  a.download="nativeespresso-mark.svg";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  flash($("dlsvg"),"Saved ✓");
+});
+document.querySelectorAll(".exports button").forEach(b=>b.addEventListener("click",async()=>{
+  const w=+b.dataset.w,h=+b.dataset.h,mode=b.dataset.mode;
+  try{
+    let c=await raster(buildSVG(w,h,mode,false),w,h);
+    if(mode==="header"){
+      await fontsReady;
+      const x=c.getContext("2d"),t=THEMES[S.theme];
+      x.fillStyle=t.ink;x.font=`700 ${h*.164}px "Space Grotesk", system-ui`;
+      x.fillText("NativeEspresso",w*.375,h*.50);
+      x.fillStyle=t.accent;x.font=`600 ${h*.052}px "JetBrains Mono", monospace`;
+      x.fillText("Native performance. Espresso energy.",w*.378,h*.60);
+    }
+    save(c,`${mode}-${w}x${h}.png`);flash(b,"Saved ✓");
+  }catch(e){flash(b,"Failed");}
+}));
+syncUI();render();
+})();
+</script>
+</body>
+</html>

@@ -99,7 +99,10 @@ This file serves as the single source of truth for ongoing development, complete
 
 ---
 
-## ⚪ 3. Optional Future Enhancements
+## ⚪ 3. Optional Future Enhancements & Proposals
 
+* [ ] **Cataloged Future Web Enhancements (Proposal Roadmap)**:
+  * Cataloged proposed website improvements, trust clarifications, lightweight SEO indexing, and post-launch media assets in [ROADMAP.md](file:///c:/Projects/Web/Native-Espresso/ROADMAP.md).
+  * *Note: Kept as non-blocking proposals only; native mobile applications remain the primary engineering priority.*
 * [ ] **Custom Domain + Resend Primary Cascade (Optional)**:
   * When purchasing a custom domain (e.g., `nativeespresso.com`), optionally add `RESEND_API_KEY` (100 emails/day free) as primary alongside Brevo fallback.
