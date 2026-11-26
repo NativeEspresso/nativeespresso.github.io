@@ -20,7 +20,7 @@
 ```mermaid
 flowchart TD
     subgraph Current ["Current Focus (100% Bandwidth)"]
-        A["Trans-Title (Closed Testing v1.0.18)"]
+        A["Trans-Title (Closed Testing v1.0.19)"]
         B["Echo Cleaner (AI Audio Studio)"]
     end
 

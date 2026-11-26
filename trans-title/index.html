@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trans-Title — Flagship Multimedia Suite &amp; On-Device AI Studio</title>
-<meta name="description" content="Trans-Title is a flagship native Android media suite with 4-tier on-device speech transcription, neural subtitle translation, multi-track Cross-Play orchestration, and high-fidelity video &amp; music players. 100% offline and private.">
+<meta name="description" content="Trans-Title is a flagship native Android media suite with 4-tier on-device speech transcription, neural subtitle translation, Cross-Play dubbing, 3-mode media repair, and high-fidelity video &amp; music players. 100% offline and private.">
 <meta name="theme-color" content="#08080c">
 <meta property="og:title" content="Trans-Title — Flagship Multimedia Suite &amp; On-Device AI Studio">
-<meta property="og:description" content="On-device speech transcription, subtitle translation, Cross-Play video orchestration, and flagship media players. Zero cloud uploads.">
+<meta property="og:description" content="On-device speech transcription, subtitle translation, Cross-Play dubbing, non-destructive media repair, and flagship media players. Zero cloud uploads.">
 <link rel="icon" href="../assets/media/trans-title/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -90,8 +90,8 @@
 
       <div data-app-access-banner="trans-title" hidden style="margin-bottom:16px;"></div>
 
-      <h2 class="hero-sub-headline rise" style="--d:2">Four Studios. Flagship Players. <span class="grad">100% On-Device.</span></h2>
-      <p class="lede rise" style="--d:2.5;margin:0 0 22px;">Transcribe speech into subtitles, translate across languages offline, orchestrate multi-track dubbed playback, and watch in OLED dark mode — all running locally on your hardware with zero uploads.</p>
+      <h2 class="hero-sub-headline rise" style="--d:2">Five Studios. Flagship Players. <span class="grad">100% On-Device.</span></h2>
+      <p class="lede rise" style="--d:2.5;margin:0 0 22px;">Transcribe speech into subtitles, translate across languages offline, orchestrate multi-track dubbed playback, repair unplayable media locally, and watch in OLED dark mode — all running on your hardware with zero uploads.</p>
 
       <div class="hero-cta rise" style="--d:3;margin-top:20px;">
         <a class="btn btn-primary" href="#beta-queue">
@@ -153,6 +153,7 @@
         <button type="button" class="studio-tab-btn active" role="tab" aria-selected="true" data-studio-tab="transcribe">✍ AI Transcribe</button>
         <button type="button" class="studio-tab-btn" role="tab" aria-selected="false" data-studio-tab="translate">🌐 Smart Translate</button>
         <button type="button" class="studio-tab-btn" role="tab" aria-selected="false" data-studio-tab="crossplay">🎛 Cross-Play</button>
+        <button type="button" class="studio-tab-btn" role="tab" aria-selected="false" data-studio-tab="repair">🔧 Fix &amp; Repair</button>
         <button type="button" class="studio-tab-btn" role="tab" aria-selected="false" data-studio-tab="players">▶ Video &amp; Music Players</button>
       </div>
 
@@ -203,12 +204,12 @@
                 <p>Local language packages translate English, Spanish, Chinese, Hindi, Arabic, Russian, and more without API keys.</p>
               </div>
               <div class="mini-feature-tile">
-                <h4>✏ Visual Subtitle Editor</h4>
-                <p>Edit cue wording, inspect timestamps, shift timing, and preview clean subtitle formatting before exporting.</p>
+                <h4>✏ Visual Subtitle Editor &amp; Fonts</h4>
+                <p>Edit cue wording, refine timestamps, switch translucent viewer styles, and import custom <code>.OTF</code>/<code>.TTF</code> fonts in live preview.</p>
               </div>
               <div class="mini-feature-tile">
-                <h4>⚡ Language Setup Shortcuts</h4>
-                <p>Saved preferred languages from onboarding appear as one-tap shortcuts across both transcription and translation.</p>
+                <h4>📦 Multi-Format &amp; Burn-In Export</h4>
+                <p>Export clean <code>.SRT</code>, <code>.VTT</code>, <code>.ASS</code>, <code>.SSA</code>, or <code>.TTML</code> files, muxed subtitle tracks, or permanent burned-in video for Pro users.</p>
               </div>
             </div>
           </div>
@@ -240,29 +241,56 @@
             </div>
           </div>
 
-          <!-- PANE 4: VIDEO & MUSIC PLAYERS -->
+          <!-- PANE 4: FIX & REPAIR -->
+          <div class="studio-pane" data-studio-pane="repair">
+            <div class="studio-pane-head">
+              <span class="kicker" style="--accent:var(--cyan)">Non-Destructive Media Compatibility</span>
+              <h3>Fix &amp; Repair Studio: Rescue Unplayable Videos</h3>
+              <p>Inspect container health in seconds and rebuild problematic video or audio streams into universal playback copies without ever touching your original file.</p>
+            </div>
+            <div class="studio-feature-grid">
+              <div class="mini-feature-tile">
+                <h4>🩺 Instant File Checkup</h4>
+                <p>Interactive preview and tap-to-inspect compatibility report pinpointing unsupported audio codecs, container quirks, or video compatibility issues.</p>
+              </div>
+              <div class="mini-feature-tile">
+                <h4>🎚 3 Non-Destructive Repair Modes</h4>
+                <p>Slide between <strong>Quick Fix</strong> (container rebuild), <strong>Sound Fix</strong> (AAC/MP3 audio), and <strong>Full Rebuild</strong> (universal MP4 + optional <code>.SRT</code> subtitles).</p>
+              </div>
+              <div class="mini-feature-tile">
+                <h4>🛡 Originals Never Overwritten</h4>
+                <p>Your source file always stays untouched; repaired copies live safely in your studio library with full progress and cancel support.</p>
+              </div>
+              <div class="mini-feature-tile">
+                <h4>▶ Free In-App Playback &amp; Pro Export</h4>
+                <p>Watch repaired videos inside Trans-Title for free anytime (1 free repair/day + rewarded ad bonuses), or export and share anywhere with Pro.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANE 5: VIDEO & MUSIC PLAYERS -->
           <div class="studio-pane" data-studio-pane="players">
             <div class="studio-pane-head">
               <span class="kicker" style="--accent:var(--magenta)">Flagship Local Libraries &amp; Playback</span>
               <h3>OLED Dark Mode Video &amp; Ambient Wave Music</h3>
-              <p>Hardware-accelerated video playback paired with live subtitle customization, GPU visual tuning, and an ambient artwork-reactive audio engine.</p>
+              <p>Multi-tier video playback and native thumbnail generation paired with stream extraction, live subtitle customization, GPU visual tuning, and an ambient audio engine.</p>
             </div>
             <div class="studio-feature-grid">
               <div class="mini-feature-tile">
-                <h4>🎬 Surround Audio &amp; Subtitle Sync</h4>
-                <p>Surround-audio playback in Player &amp; Studio previews on devices without built-in decoders, live subtitle colors/fonts, and 0.1s audio &amp; subtitle sync.</p>
+                <h4>🎬 Expanded Format &amp; Surround Playback</h4>
+                <p>Smooth playback &amp; thumbnails even for high-res or uncommon codecs, surround-audio support, live subtitle fonts, and 0.1s audio/sub sync.</p>
               </div>
               <div class="mini-feature-tile">
-                <h4>🎨 GPU Video Adjustments &amp; Gestures</h4>
-                <p>Real-time GPU picture sliders, pinch-to-zoom framing, per-video memory, PiP, and frosted brightness/volume HUDs.</p>
+                <h4>💎 Extract Streams &amp; GPU Tuning</h4>
+                <p>Pull embedded subtitles, audio tracks, video streams, or cover artwork from any media file, alongside real-time GPU sliders and frosted gesture HUDs.</p>
               </div>
               <div class="mini-feature-tile">
                 <h4>🎵 Gapless &amp; Crossfade Audio</h4>
                 <p>High-res audio playback with live waveform visualizer, dynamic album-art aura, gapless transitions, and crossfade blending.</p>
               </div>
               <div class="mini-feature-tile">
-                <h4>🗂 Directory-First Mosaic Folders</h4>
-                <p>Frosted-glass 2×2 thumbnail folder cards as default, nested text-only path navigation, sorting, Play All / Shuffle / Hide, and queue restore.</p>
+                <h4>🗂 3D Adaptive Mosaic Folders</h4>
+                <p>Layered 3D mosaic folder cards for Video &amp; Music libraries, nested breadcrumb browsing, bottom-sheet menus, and remembered scroll/folder state.</p>
               </div>
             </div>
           </div>
@@ -289,6 +317,7 @@
             <button type="button" class="shot-pill" hidden data-shot-group="translate" data-shot-src="../assets/media/trans-title/03-translate.png" data-shot-label="Smart Translation Suite">Translate Suite</button>
             <button type="button" class="shot-pill" hidden data-shot-group="translate" data-shot-src="../assets/media/trans-title/04-subtitle-editor.png" data-shot-label="Interactive Subtitle Viewer &amp; Editor">Cue Editor</button>
             <button type="button" class="shot-pill" hidden data-shot-group="crossplay" data-shot-src="../assets/media/trans-title/05-cross-play.png" data-shot-label="Cross-Play Multi-Track Composer">Cross-Play Console</button>
+            <button type="button" class="shot-pill" hidden data-shot-group="repair" data-shot-src="../assets/media/trans-title/01-home-hub.png" data-shot-label="Fix &amp; Repair Studio — 3 Compatibility Modes">Fix &amp; Repair Studio</button>
             <button type="button" class="shot-pill" hidden data-shot-group="players" data-shot-src="../assets/media/trans-title/06-video-player.png" data-shot-label="OLED Video Player &amp; Subtitle Styling">Video Player</button>
             <button type="button" class="shot-pill" hidden data-shot-group="players" data-shot-src="../assets/media/trans-title/07-video-library.png" data-shot-label="Video Library &amp; Reels">Video Library</button>
             <button type="button" class="shot-pill" hidden data-shot-group="players" data-shot-src="../assets/media/trans-title/08-music-player.png" data-shot-label="Ambient Music Wave Player">Music Wave</button>
@@ -477,6 +506,10 @@
               <p>Cross-Play is our video workbench that lets you pair a video container with external dubbed audio tracks (with positive or negative millisecond delay adjustment for lip-sync) and subtitle sidecars, allowing you to preview or export multi-track media effortlessly.</p>
             </details>
             <details>
+              <summary>How does Fix &amp; Repair work, and are original files touched?</summary>
+              <p>Fix &amp; Repair runs a local compatibility checkup on your video and builds a separate, playable copy on-device using <strong>Quick Fix</strong>, <strong>Sound Fix</strong>, or <strong>Full Rebuild</strong> mode while optionally preserving <code>.SRT</code> subtitles. Your original file is never overwritten, repaired files remain playable inside Trans-Title anytime for free, and Pro unlocks direct public export and sharing.</p>
+            </details>
+            <details>
               <summary>What is the desktop &amp; multi-platform roadmap (Windows, iOS, macOS, Linux)?</summary>
               <p>After testing an early JavaFX player prototype, we moved desktop engineering to native <strong>WinUI 3</strong> on Windows for superior GPU smoothness and system integration (currently in active development alongside Android Closed Testing). Native <strong>iOS and macOS</strong> editions will follow once dedicated Apple Mac build hardware is provisioned, with a <strong>Linux</strong> edition planned as studio bandwidth permits.</p>
             </details>
@@ -510,6 +543,7 @@
       <a href="#transcribe">AI Transcribe</a>
       <a href="#translate">Translation</a>
       <a href="#crossplay">Cross-Play</a>
+      <a href="#repair">Fix &amp; Repair</a>
       <a href="#beta-queue">Closed Testing</a>
     </nav>
     <nav aria-label="Legal">
@@ -530,7 +564,7 @@
   </div>
 </footer>
 
-<script src="../assets/main.js?v=20261119"></script>
-<script src="../assets/cloud-client.js?v=20261125"></script>
+<script src="../assets/main.js?v=20261127"></script>
+<script src="../assets/cloud-client.js?v=20261127"></script>
 </body>
 </html>

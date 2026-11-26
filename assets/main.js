@@ -462,7 +462,7 @@
       t.addEventListener("click", () => activateStudio(t.getAttribute("data-studio-tab")));
     });
 
-    const studioHashes = new Set(["#transcribe", "#translate", "#crossplay", "#players"]);
+    const studioHashes = new Set(["#transcribe", "#translate", "#crossplay", "#repair", "#players"]);
     const syncStudioHash = () => {
       if (studioHashes.has(location.hash)) {
         activateStudio(location.hash.slice(1));

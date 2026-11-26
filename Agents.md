@@ -16,7 +16,7 @@ Please refer to the primary guide: [AGENT.md](file:///c:/Projects/Web/Native-Esp
    * Platforms: `Android`, `Windows`, `iOS`, `macOS`, `Linux`
    * Lifecycle States: `Published`, `Planning`, `Development`, `Closed-Testing`, `Testing Queue / Beta Waitlist`
    * **Current Matrix**:
-     * **Trans-Title**: `Android: Closed-Testing (v1.0.18)` | `Windows (WinUI 3): Development` | `iOS: Roadmap` | `macOS: Roadmap` | `Linux: Roadmap` *(replaced earlier JavaFX prototype with native WinUI 3 first)*
+     * **Trans-Title**: `Android: Closed-Testing (v1.0.19)` | `Windows (WinUI 3): Development` | `iOS: Roadmap` | `macOS: Roadmap` | `Linux: Roadmap` *(replaced earlier JavaFX prototype with native WinUI 3 first)*
      * **Echo Cleaner**: `Android: Testing Queue (Finalizing for Closed-Testing)` | `Windows: Planning` | `iOS: Planning` | `macOS / Linux: Hidden until scheduled`
 3. **Strict IP Protection (IP Cloaking Rule)**:
    * **NEVER** expose internal library names or models (`FFmpeg`, `ONNX`, `DeepFilterNet`, `Whisper`, `GGML`, `ML Kit`, `JNI`, etc.) in public user-facing text.
@@ -37,5 +37,5 @@ Please refer to the primary guide: [AGENT.md](file:///c:/Projects/Web/Native-Esp
    * Azure SQL Database (Free Tier Serverless): `dbo.Apps` (5-platform lifecycle statuses `AndroidStatus`/`WindowsStatus`/`IosStatus`/`MacosStatus`/`LinuxStatus`, closed testing countdown, `LatestVersion` update notes & links), `dbo.Testers` (install confirmation, Day-2 engagement & version tracking), `dbo.IssueReports`, and `dbo.AppReviews` (moderated reviews & official replies).
    * Azure Blob Storage (`sharedstoragepool/support-attachments`): Error screenshots, diagnostic logs, and short video clips up to 15 MB.
    * Dual-Email Cascade: Resend (Primary: 100/day free) + Brevo (Active Fallback: 300/day free, verified sender `native.espresso@gmail.com`).
-   * Frontend Client (`assets/cloud-client.js`): Auto-hydrates 5-platform badges, update alerts (`v1.0.18`), countdowns, reviews, and ISO/IEC 18004 QR passes, plus 1-click `?checkin=` install/Day-2/update engagement tracking.
+   * Frontend Client (`assets/cloud-client.js`): Auto-hydrates 5-platform badges, update alerts (`v1.0.19`), countdowns, reviews, and ISO/IEC 18004 QR passes, plus 1-click `?checkin=` install/Day-2/update engagement tracking.
    * Admin / Administrative Studio Control Center (`C:\Projects\WinUI\Native-Espresso` -> `ChTalhaArain/Native-Espresso`, `master` branch): Native WinUI 3 (.NET 10) packaged app managing Overview, Closed Testing Queue (install tracking & Day-2 reminders), Support Issues, Reviews & Comments, and 5-platform Apps & Links + Update Broadcasts via `/api/studio/*`.
