@@ -161,7 +161,7 @@ Each supported platform tracks its own independent publication lifecycle status:
 
 ### Current Portfolio Platform Statuses:
 * **Trans-Title**:
-  * `Android`: **`Closed-Testing`** (v1.0.19 candidate ready on Google Play Store)
+  * `Android`: **`Production-Approved`** (Closed Testing completed; `v1.0.20` candidate preparing initial Google Play Production rollout)
   * `Windows (WinUI 3)`: **`Development`** (Native Windows desktop app at `C:\Projects\WinUI\Trans-Title`, replacing an earlier JavaFX player prototype)
   * `iOS`: **`Roadmap`** (Planned after Apple Mac hardware provisioning)
   * `macOS`: **`Roadmap`** (Planned alongside iOS on Mac hardware)
