@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="VeloLoad app icon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f766e"/>
+      <stop offset="1" stop-color="#115e59"/>
+    </linearGradient>
+    <linearGradient id="bolt" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#a3faef"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+
+  <g fill="none" stroke="#80d5cb" stroke-width="10" stroke-linecap="round" opacity="0.5">
+    <path d="M118 176 H186"/>
+    <path d="M96 232 H164"/>
+    <path d="M118 288 H176"/>
+  </g>
+
+  <g transform="translate(280 256) scale(14.5) translate(-11.3 -12)">
+    <path fill="url(#bolt)" d="M11,21h-1l1,-7H7.5c-0.88,0 -0.33,-0.75 -0.31,-0.78C8.48,10.94 10.42,7.54 13.01,3h1l-1,7h3.51c0.4,0 0.62,0.19 0.4,0.66C12.97,17.55 11,21 11,21z"/>
+  </g>
+
+  <g transform="translate(256 400)" fill="none" stroke="#a3faef" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity="0.85">
+    <path d="M-34 -14 V18"/>
+    <path d="M-52 0 l18 18 18 -18"/>
+    <path d="M30 -18 H58 M30 0 H58 M30 18 H46"/>
+  </g>
+</svg>

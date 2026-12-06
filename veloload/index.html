@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VeloLoad — Fast file &amp; torrent manager, fully on your device</title>
+<meta name="description" content="VeloLoad downloads in multiple pieces at once, resumes exactly where it stopped, and runs a built-in torrent engine with no add-ons. Free, private, on-device. Android closed testing now recruiting.">
+<meta name="theme-color" content="#101414">
+<meta property="og:title" content="VeloLoad — Fast file &amp; torrent manager">
+<meta property="og:description" content="Multi-connection downloads, crash-safe resume, a built-in torrent engine and an in-app browser. Free and on-device.">
+<link rel="icon" href="../assets/media/veloload/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../assets/veloload.css?v=20261207">
+<link rel="stylesheet" href="../assets/spatial-ui.css?v=20261207">
+<script>(()=>{const t=localStorage.getItem("theme")||(window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t)})();</script>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="top">
+  <div class="wrap nav-in">
+    <div class="nav-crumbs">
+      <a class="brand brand-parent" href="../index.html" title="Back to Native Espresso Home">
+        <span>Native Espresso</span>
+      </a>
+      <span class="crumb-sep">/</span>
+      <a class="brand" href="#top" aria-label="VeloLoad home">
+        <img src="../assets/media/veloload/icon.svg" width="24" height="24" style="border-radius:6px;object-fit:cover;" alt="">
+        <span>VeloLoad</span>
+      </a>
+    </div>
+    <nav class="links" id="menu" aria-label="Primary">
+      <a href="#top">Platforms</a>
+      <a href="#console">Transfer Console</a>
+      <a href="#features">What It Does</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#support">Support &amp; FAQ</a>
+      <a class="btn btn-sm btn-primary" href="#beta-queue">Join Tester Queue</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <button class="theme-toggle" aria-label="Toggle theme" title="Toggle light/dark mode"></button>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- PRODUCT-FIRST 3D SPATIAL HERO -->
+<section class="hero" id="overview">
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="orb orb-a" aria-hidden="true"></div>
+  <div class="orb orb-b" aria-hidden="true"></div>
+
+  <!-- Live Closed Testing Top Strip (Visible to Everyone) -->
+  <div class="wrap live-testing-top" data-hero-countdown="veloload" hidden></div>
+
+  <div class="wrap hero-split">
+    <div class="hero-identity-col">
+      <div class="app-identity-lockup rise" style="--d:0">
+        <div class="app-icon-medallion">
+          <img src="../assets/media/veloload/icon.svg" alt="VeloLoad official icon">
+        </div>
+        <div class="app-identity-text">
+          <h1 class="app-wordmark is-veloload">VeloLoad</h1>
+          <span class="app-tagline-pill">
+            <i class="dot dot-cyan" aria-hidden="true"></i>
+            Fast File &amp; Torrent Manager
+          </span>
+        </div>
+      </div>
+
+      <div class="platform-matrix-card rise" style="--d:1">
+        <div class="pmc-head">
+          <span class="pmc-label">Platforms &amp; Development Status</span>
+          <a class="pmc-action" href="#beta-queue">Join Closed Testing ↓</a>
+        </div>
+        <div class="platforms" data-app-platforms="veloload">
+          <span class="platform-tag queue" data-platform-android><b>Android</b> Closed Testing Queue</span>
+          <span class="platform-tag" data-platform-windows hidden><b>Windows</b> Not Planned</span>
+          <span class="platform-tag" data-platform-ios hidden><b>iOS</b> Not Planned</span>
+          <span class="platform-tag" data-platform-macos hidden><b>macOS</b> Not Planned</span>
+          <span class="platform-tag" data-platform-linux hidden><b>Linux</b> Not Planned</span>
+        </div>
+        <p class="pmc-note">VeloLoad is currently <strong>Android only</strong>. It is recruiting closed testers now — approved testers get the Google Play invite by email.</p>
+      </div>
+
+      <div data-app-access-banner="veloload" hidden style="margin-bottom:16px;"></div>
+
+      <h2 class="hero-sub-headline rise" style="--d:2">Split, Resume, Verify. <span class="grad">Nothing Restarted.</span></h2>
+      <p class="lede rise" style="--d:2.5;margin:0 0 22px;">VeloLoad pulls large files in many pieces at once, picks up exactly where a dropped transfer stopped, and checks the finished file against its fingerprint. Torrents run on a built-in engine — no extra app, no plug-in, no account.</p>
+
+      <div class="hero-cta rise" style="--d:3;margin-top:20px;">
+        <a class="btn btn-primary" href="#beta-queue">
+          <span>Join the Tester Queue</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#console">See the Console</a>
+        <a class="btn btn-ghost" href="#features">What It Does</a>
+      </div>
+
+      <ul class="chips rise" style="--d:4">
+        <li><i class="dot dot-green"></i>Free — no ads, no purchases</li>
+        <li><i class="dot dot-cyan"></i>No account, no tracking</li>
+        <li><i class="dot dot-amber"></i>Crash-safe resume</li>
+      </ul>
+    </div>
+
+    <!-- Right Column: Interactive 3D Tilt Phone Stage -->
+    <div class="hero-stage-col rise" style="--d:1.5" data-3d-stage>
+      <div class="stage-3d-wrap">
+        <div class="stage-3d-aura" aria-hidden="true"></div>
+        <div class="phone-3d-frame" title="Click to inspect fullscreen">
+          <div class="phone-3d-screen">
+            <img src="../assets/media/veloload/01-active-queue.svg" alt="VeloLoad active downloads queue (screenshot placeholder)">
+            <div class="phone-3d-glare" aria-hidden="true"></div>
+          </div>
+          <div class="phone-3d-badge">
+            <i class="dot dot-cyan" aria-hidden="true"></i>
+            <span>Active Queue · Tap to Zoom</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-shot-pills" aria-label="Quick app screenshot switcher">
+        <button type="button" class="shot-pill active" data-shot-src="../assets/media/veloload/01-active-queue.svg" data-shot-label="VeloLoad — Active Downloads Queue">Active Queue</button>
+        <button type="button" class="shot-pill" data-shot-src="../assets/media/veloload/02-add-link.svg" data-shot-label="Add a Link or Torrent">Add Transfer</button>
+        <button type="button" class="shot-pill" data-shot-src="../assets/media/veloload/03-torrent-detail.svg" data-shot-label="Torrent Detail &amp; Peers">Torrent Detail</button>
+        <button type="button" class="shot-pill" data-shot-src="../assets/media/veloload/04-files-library.svg" data-shot-label="Files Library">Files</button>
+        <button type="button" class="shot-pill" data-shot-src="../assets/media/veloload/05-browser.svg" data-shot-label="In-App Browser">Browser</button>
+        <button type="button" class="shot-pill" data-shot-src="../assets/media/veloload/06-settings.svg" data-shot-label="Speed Limits &amp; Queue Control">Speed Limits</button>
+      </div>
+      <span class="stage-hint">Screens are labelled placeholders until device captures land · Click device to open lightbox</span>
+    </div>
+  </div>
+</section>
+
+<!-- TRANSFER CONSOLE -->
+<section id="console" class="section" data-accent="cyan">
+  <div class="wrap">
+    <div class="section-title-row reveal">
+      <span class="channel-notch" aria-hidden="true"></span>
+      <h2>One console for every transfer</h2>
+    </div>
+    <p class="lede reveal">Four destinations keep the app small: <strong>Queue</strong> for what's running, <strong>Files</strong> for what's done, <strong>Browser</strong> for where it came from, and <strong>Settings</strong> for how much of your bandwidth it may use.</p>
+
+    <div class="workbench-shell reveal">
+      <div class="studio-deck-grid">
+        <div>
+          <h3 style="font-size:1.18rem;">Built from the ground up</h3>
+          <p class="muted" style="margin-top:10px;">VeloLoad runs its own transfer engine rather than wrapping somebody else's. That means per-segment progress you can actually watch, honest retry behaviour when a server drops a connection, and a torrent client that works the same way — inside the same app.</p>
+          <ul class="check-list" style="margin-top:16px;">
+            <li>Live per-segment bars on every active transfer</li>
+            <li>Selective download — grab one file out of a torrent</li>
+            <li>Seeding ratio cap so upload stays under your control</li>
+            <li>SHA-256 / MD5 verification with auto-check on finish</li>
+          </ul>
+        </div>
+        <div class="hero-stage-col" data-3d-stage>
+          <div class="stage-3d-wrap">
+            <div class="stage-3d-aura" aria-hidden="true"></div>
+            <div class="phone-3d-frame" title="Click to inspect fullscreen">
+              <div class="phone-3d-screen">
+                <img src="../assets/media/veloload/03-torrent-detail.svg" alt="VeloLoad torrent detail and peers (screenshot placeholder)">
+                <div class="phone-3d-glare" aria-hidden="true"></div>
+              </div>
+              <div class="phone-3d-badge">
+                <i class="dot dot-cyan" aria-hidden="true"></i>
+                <span>Torrent Detail · Tap to Zoom</span>
+              </div>
+            </div>
+          </div>
+          <div class="stage-shot-pills">
+            <button type="button" class="shot-pill active" data-shot-src="../assets/media/veloload/03-torrent-detail.svg" data-shot-label="Torrent Detail &amp; Peers">Peers</button>
+            <button type="button" class="shot-pill" data-shot-src="../assets/media/veloload/02-add-link.svg" data-shot-label="Add Link or Torrent">Add</button>
+            <button type="button" class="shot-pill" data-shot-src="../assets/media/veloload/04-files-library.svg" data-shot-label="Files Library">Files</button>
+            <button type="button" class="shot-pill" data-shot-src="../assets/media/veloload/06-settings.svg" data-shot-label="Speed Limits">Limits</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="section" data-accent="green">
+  <div class="wrap">
+    <div class="section-title-row reveal">
+      <span class="channel-notch" aria-hidden="true"></span>
+      <h2>Everything a download manager should have done</h2>
+    </div>
+    <p class="lede reveal">No accounts, no cloud sync, no upsell screens — just the transfer controls that make big downloads survivable on a phone.</p>
+
+    <div class="workbench-shell reveal">
+      <div class="studio-feature-grid">
+        <div class="mini-feature-tile">
+          <h4><i class="dot dot-cyan" aria-hidden="true"></i>Downloads finish faster</h4>
+          <p>Large files are split across multiple simultaneous connections, so a single throttled server stops being the bottleneck. Watch each segment fill in real time.</p>
+        </div>
+        <div class="mini-feature-tile">
+          <h4><i class="dot dot-green" aria-hidden="true"></i>Never restart a broken download</h4>
+          <p>Progress is committed as it lands. If a connection drops or Android reclaims the app, the transfer resumes from the pieces you already have — not from zero.</p>
+        </div>
+        <div class="mini-feature-tile">
+          <h4><i class="dot dot-cyan" aria-hidden="true"></i>Real torrents, no add-ons</h4>
+          <p>Magnet links, <code>.torrent</code> files, peer discovery, tracker health, selective file download and capped seeding are all built in. Nothing to install alongside it.</p>
+        </div>
+        <div class="mini-feature-tile">
+          <h4><i class="dot dot-amber" aria-hidden="true"></i>Keeps going when you don't</h4>
+          <p>Retry with backoff when a server misbehaves, auto-resume when your network, Wi-Fi or battery recovers, and schedule heavy transfers to run overnight.</p>
+        </div>
+        <div class="mini-feature-tile">
+          <h4><i class="dot dot-cyan" aria-hidden="true"></i>Control your bandwidth</h4>
+          <p>Cap download and upload speeds, limit how many transfers run at once, and keep it Wi-Fi-only when you're on metered data.</p>
+        </div>
+        <div class="mini-feature-tile">
+          <h4><i class="dot dot-green" aria-hidden="true"></i>Browse and grab in one place</h4>
+          <p>A built-in browser detects downloadable links on the page you're already reading and hands them straight to the queue, with bookmarks, history and tabs.</p>
+        </div>
+        <div class="mini-feature-tile">
+          <h4><i class="dot dot-cyan" aria-hidden="true"></i>Your files, organised</h4>
+          <p>A library with categories, search, sorting and storage overview. Open or share finished files directly, and save to an SD card or a folder you pick.</p>
+        </div>
+        <div class="mini-feature-tile">
+          <h4><i class="dot dot-amber" aria-hidden="true"></i>Know it downloaded intact</h4>
+          <p>Compare a finished file against its SHA-256 or MD5 fingerprint, on demand or automatically, so a silently corrupted download never reaches your library.</p>
+        </div>
+        <div class="mini-feature-tile">
+          <h4><i class="dot dot-green" aria-hidden="true"></i>Drive it from the notification bar</h4>
+          <p>Pause, resume and stop transfers without opening the app. Multi-select in the queue, reorder it, and start several jobs at once.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="privacy-strip reveal" style="margin-top:24px;">
+      <b>Free, and staying free.</b> VeloLoad has no ads, no subscriptions and no in-app purchases. It asks only for the permissions a download manager genuinely needs.
+    </div>
+  </div>
+</section>
+
+<!-- CLOSED TESTING RECRUITMENT -->
+<section id="beta-queue" class="section" data-accent="cyan">
+  <div class="wrap">
+    <p class="kicker reveal">Now Recruiting</p>
+    <div class="section-title-row reveal">
+      <span class="channel-notch" aria-hidden="true"></span>
+      <h2>Join the VeloLoad tester queue</h2>
+    </div>
+    <p class="lede reveal">VeloLoad is about to open its Google Play closed testing track. Register your email below and you'll receive the Play invite as soon as a tester slot is approved — no waiting in the dark.</p>
+
+    <div style="margin-top:26px;">
+      <div data-beta-widget data-app-id="veloload" data-app-name="VeloLoad" data-single-app="true"></div>
+    </div>
+
+    <div class="grid plans" style="grid-template-columns:1fr 1fr;margin-top:24px;">
+      <article class="plan plan-pro reveal" style="align-items:flex-start;">
+        <span class="tag">What testers do</span>
+        <h3 style="font-size:1.3rem;">Break it early, on purpose</h3>
+        <ul style="margin:6px 0 0;">
+          <li class="yes">Start large files, then cut the network mid-transfer</li>
+          <li class="yes">Try magnet links and pick a single file out of a torrent</li>
+          <li class="yes">Run out of storage space and see what the app says</li>
+          <li class="yes">Report anything that resumes wrong or verifies wrong</li>
+        </ul>
+      </article>
+
+      <article class="plan reveal" style="align-items:flex-start;">
+        <h3 style="font-size:1.28rem;">Release Milestones</h3>
+        <ol class="steps" style="grid-template-columns:1fr;margin-top:10px;gap:10px;width:100%;">
+          <li style="padding:13px 16px;"><b class="mono">01 ·</b> Feature-complete build, all 13 screens implemented</li>
+          <li style="padding:13px 16px;"><b class="mono">02 ·</b> Closed testing with recruited testers (you are here)</li>
+          <li style="padding:13px 16px;"><b class="mono">03 ·</b> Public Google Play release after the cohort signs off</li>
+        </ol>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY REVIEWS -->
+<section id="reviews" class="section" data-accent="green">
+  <div class="wrap">
+    <p class="kicker reveal">Community Feedback</p>
+    <div class="section-title-row reveal">
+      <span class="channel-notch" aria-hidden="true"></span>
+      <h2>VeloLoad Reviews &amp; Studio Replies</h2>
+    </div>
+    <p class="lede reveal">Reviews from testers in the closed cohort, with official developer responses. Approved reviews appear here.</p>
+
+    <div style="margin-top:26px;" class="reveal" data-reviews-widget data-app-id="veloload" data-app-name="VeloLoad"></div>
+  </div>
+</section>
+
+<!-- SUPPORT & FAQ -->
+<section id="support" class="section" data-accent="cyan">
+  <div class="wrap">
+    <div class="support-compact-shell reveal" data-support-portal data-support-scope="veloload" data-expandable="true">
+      <div class="support-compact-bar">
+        <div class="support-compact-copy">
+          <span class="kicker" style="margin-bottom:4px;">Support &amp; FAQ</span>
+          <h3>Stuck on a transfer, invite or permission?</h3>
+          <p>Instant guidance for common download-manager problems, or file a ticket with a screenshot and log.</p>
+        </div>
+        <div class="support-quick-actions">
+          <button type="button" class="support-trigger" data-support-open="troubleshoot">Quick Help</button>
+          <button type="button" class="support-trigger" data-support-open="ticket">Submit Ticket</button>
+          <button type="button" class="support-trigger" data-support-open="lookup">Track Ticket</button>
+          <button type="button" class="support-trigger" data-support-open="faq">FAQ</button>
+        </div>
+      </div>
+
+      <div class="support-drawer" data-support-drawer aria-hidden="true">
+        <div id="issue-alert" data-issue-alert></div>
+
+        <div class="support-drawer-bar">
+          <div class="support-drawer-tabs" role="tablist">
+            <button type="button" class="support-tab" data-support-tab="troubleshoot">Quick Help</button>
+            <button type="button" class="support-tab" data-support-tab="ticket">Submit Ticket</button>
+            <button type="button" class="support-tab" data-support-tab="lookup">Track Ticket</button>
+            <button type="button" class="support-tab" data-support-tab="faq">FAQ</button>
+          </div>
+          <button type="button" class="support-collapse-btn" data-support-close>Collapse ↑</button>
+        </div>
+
+        <!-- PANE 1: QUICK HELP -->
+        <div class="support-pane" data-support-pane="troubleshoot">
+          <p class="muted" style="font-size:0.88rem;margin-bottom:12px;">Select a VeloLoad scenario below for immediate resolution steps:</p>
+          <div class="symptom-pills" data-symptom-pills></div>
+          <div class="form-row">
+            <label for="issue-category-sel-vl">Common Scenarios:</label>
+            <select id="issue-category-sel-vl" class="form-select" data-issue-category>
+              <option value="">-- Choose an issue for instant tips --</option>
+              <option value="android-install">Android: Google Play Closed Testing invite not opening</option>
+              <option value="storage-permission">Permissions: Storage or notification access denied</option>
+              <option value="download-stalled">Transfer: Download stalled, stuck at 0%, or won't resume</option>
+              <option value="app-crash">App Crash: Startup crash or transfer failure</option>
+              <option value="general">General: VeloLoad feedback or questions</option>
+            </select>
+          </div>
+          <div data-dynamic-troubleshooting></div>
+        </div>
+
+        <!-- PANE 2: SUBMIT TICKET -->
+        <div class="support-pane" data-support-pane="ticket">
+          <form data-issue-form>
+            <input type="hidden" name="appId" value="veloload">
+            <input type="hidden" name="appName" value="VeloLoad">
+            <div class="form-grid-2">
+              <div class="form-row">
+                <label for="sup-email-vl">Your Contact Email:</label>
+                <input type="email" id="sup-email-vl" name="email" required placeholder="name@example.com" class="queue-input" autocomplete="email">
+              </div>
+              <div class="form-row">
+                <label for="sup-platform-vl">Platform / OS:</label>
+                <select id="sup-platform-vl" name="platform" class="form-select">
+                  <option value="Android">Android</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <label for="sup-desc-vl">
+                <span>Issue Description &amp; Device Details:</span>
+                <button type="button" class="btn-auto-spec" data-auto-detect-specs>⚡ Auto-Detect Specs</button>
+              </label>
+              <textarea id="sup-desc-vl" name="description" required placeholder="Device model, Android version, the link or torrent involved, what the transfer did..." class="form-textarea"></textarea>
+            </div>
+            <div class="form-row">
+              <label>Attach Screenshot, Video Clip, or Log (Optional):</label>
+              <div class="file-dropzone" data-file-dropzone>
+                <input type="file" data-file-input style="display:none;" accept="image/*,video/*,.log,.txt">
+                <div class="dropzone-in">
+                  <span class="drop-ico">📎</span>
+                  <span>Drop an error screenshot, screen recording, or log here, or <u>browse</u></span>
+                  <span class="drop-hint">PNG, JPG, MP4, WEBM, TXT up to 15 MB · Attachments are strictly opt-in</span>
+                </div>
+              </div>
+              <div class="file-preview" data-file-preview></div>
+            </div>
+            <p class="muted" style="font-size:0.82rem;margin:2px 0 12px;">Your downloads stay on your device. Only what you attach here is transmitted, and only to diagnose the issue you reported.</p>
+            <button type="submit" class="btn btn-primary" style="margin-top:6px;">
+              <span>Submit Issue Report</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </form>
+        </div>
+
+        <!-- PANE 3: TICKET LOOKUP -->
+        <div class="support-pane" data-support-pane="lookup">
+          <p class="muted" style="font-size:0.88rem;margin-bottom:12px;">Enter your ticket reference or email to view recent submissions stored on this device:</p>
+          <form data-lookup-form class="lookup-form">
+            <input type="text" name="ticketQuery" placeholder="Enter Ticket # (e.g. NE-B891A4F2) or your registered email" class="queue-input" style="flex:1;min-width:260px;">
+            <button type="submit" class="btn btn-ghost">Check Status</button>
+          </form>
+          <div data-lookup-result></div>
+        </div>
+
+        <!-- PANE 4: FAQ -->
+        <div class="support-pane" data-support-pane="faq" id="faq">
+          <div class="faq" style="margin-top:0;">
+            <details open><summary>Does VeloLoad upload my files?</summary><p>No. Files go between your device and the server or peers you are deliberately transacting with. VeloLoad keeps its history, bookmarks, browser data and settings on your device and does not send them to our servers.</p></details>
+            <details><summary>Why would a torrent upload from my device?</summary><p>That is how the protocol works: peers exchange pieces of a file while it downloads. VeloLoad lets you cap upload speed and limit seeding, but it cannot make torrenting one-way. If you need strictly one-way transfers, use plain HTTP downloads instead.</p></details>
+            <details><summary>Will a download resume after I reboot my phone?</summary><p>Resume is written as pieces land, so interrupted transfers pick up where they stopped. Restarting the device is still being verified on real hardware — treat reboot recovery as unconfirmed for now and prefer keeping the app open on long jobs.</p></details>
+            <details><summary>Does it cost anything?</summary><p>No. VeloLoad has no ads, no subscription and no in-app purchases.</p></details>
+            <details><summary>How do I get a closed-testing invite?</summary><p>Register on this page with the email you use for Google Play. When a slot is approved, the invite link goes to that address and appears back here on this page.</p></details>
+            <details><summary>How do I report a problem?</summary><p>Use the Submit Ticket tab here, or email <a href="mailto:native.espresso@gmail.com">native.espresso@gmail.com</a>. We only receive what you explicitly send.</p></details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FLOATING FROSTED GLASS BOTTOM COMMAND DOCK -->
+<nav class="floating-dock" aria-label="VeloLoad quick navigation">
+  <a class="dock-item active" href="#overview">Overview</a>
+  <a class="dock-item" href="#console">Console</a>
+  <a class="dock-item" href="#features">Features</a>
+  <a class="dock-item" href="#beta-queue">Tester Queue</a>
+  <a class="dock-item" href="#reviews">Reviews</a>
+  <a class="dock-item" href="#support">Support &amp; FAQ</a>
+</nav>
+
+<footer class="footer">
+  <div class="wrap foot-in">
+    <div>
+      <a class="brand" href="../index.html"><span>Native Espresso</span></a>
+      <p class="muted">VeloLoad — fast file &amp; torrent management.<br>Crafted by Native Espresso.</p>
+    </div>
+    <nav aria-label="Footer"><b>VeloLoad</b><a href="#console">Transfer Console</a><a href="#features">What It Does</a><a href="#beta-queue">Tester Queue</a></nav>
+    <nav aria-label="Legal"><b>Legal</b><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a></nav>
+    <nav aria-label="Contact"><b>Contact</b><a href="mailto:native.espresso@gmail.com">native.espresso@gmail.com</a><a href="#reviews">Reviews</a></nav>
+  </div>
+  <div class="wrap foot-base mono">© <span id="yr"></span> Native Espresso · VeloLoad · Transfers stay on your device.</div>
+</footer>
+<script src="../assets/main.js?v=20261207"></script>
+<script src="../assets/cloud-client.js?v=20261207f"></script>
+</body>
+</html>

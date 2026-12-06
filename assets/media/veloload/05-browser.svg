@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 2280" width="1080" height="2280" role="img" aria-label="VeloLoad In-App Browser screen preview placeholder">
+  <defs>
+    <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#08110f"/><stop offset="1" stop-color="#040a09"/>
+    </linearGradient>
+    <linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#0b4f4a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="2280" fill="url(#scr)"/>
+  <rect width="1080" height="300" fill="url(#hdr)"/>
+  <rect x="460" y="34" width="160" height="34" rx="17" fill="#000" opacity="0.55"/>
+  <text x="64" y="150" fill="#a3faef" font-family="Inter,system-ui,sans-serif" font-size="30" letter-spacing="4">VELOLOAD</text>
+  <text x="64" y="222" fill="#ffffff" font-family="Outfit,system-ui,sans-serif" font-size="66" font-weight="700">In-App Browser</text>
+  <rect x="90" y="900" width="900" height="150" rx="28" fill="#0f766e" opacity="0.16"/>
+    <rect x="126" y="934" width="82" height="82" rx="22" fill="#0f766e" opacity="0.5"/>
+    <rect x="240" y="944" width="344.4" height="20" rx="10" fill="#80d5cb" opacity="0.55"/>
+    <rect x="240" y="986" width="213.20000000000002" height="14" rx="7" fill="#3f5a58"/>
+    <rect x="240" y="986" width="63.96" height="14" rx="7" fill="#62df7d" opacity="0.8"/>
+  <rect x="90" y="1110" width="900" height="150" rx="28" fill="#0f766e" opacity="0.16"/>
+    <rect x="126" y="1144" width="82" height="82" rx="22" fill="#0f766e" opacity="0.5"/>
+    <rect x="240" y="1154" width="268.8" height="20" rx="10" fill="#80d5cb" opacity="0.55"/>
+    <rect x="240" y="1196" width="166.4" height="14" rx="7" fill="#3f5a58"/>
+    <rect x="240" y="1196" width="71.552" height="14" rx="7" fill="#62df7d" opacity="0.8"/>
+  <rect x="90" y="1320" width="900" height="150" rx="28" fill="#0f766e" opacity="0.16"/>
+    <rect x="126" y="1354" width="82" height="82" rx="22" fill="#0f766e" opacity="0.5"/>
+    <rect x="240" y="1364" width="378" height="20" rx="10" fill="#80d5cb" opacity="0.55"/>
+    <rect x="240" y="1406" width="234" height="14" rx="7" fill="#3f5a58"/>
+    <rect x="240" y="1406" width="131.04000000000002" height="14" rx="7" fill="#62df7d" opacity="0.8"/>
+  <rect x="90" y="1530" width="900" height="150" rx="28" fill="#0f766e" opacity="0.16"/>
+    <rect x="126" y="1564" width="82" height="82" rx="22" fill="#0f766e" opacity="0.5"/>
+    <rect x="240" y="1574" width="218.4" height="20" rx="10" fill="#80d5cb" opacity="0.55"/>
+    <rect x="240" y="1616" width="135.20000000000002" height="14" rx="7" fill="#3f5a58"/>
+    <rect x="240" y="1616" width="93.28800000000001" height="14" rx="7" fill="#62df7d" opacity="0.8"/>
+  <rect x="90" y="1740" width="900" height="150" rx="28" fill="#0f766e" opacity="0.16"/>
+    <rect x="126" y="1774" width="82" height="82" rx="22" fill="#0f766e" opacity="0.5"/>
+    <rect x="240" y="1784" width="294" height="20" rx="10" fill="#80d5cb" opacity="0.55"/>
+    <rect x="240" y="1826" width="182" height="14" rx="7" fill="#3f5a58"/>
+    <rect x="240" y="1826" width="149.24" height="14" rx="7" fill="#62df7d" opacity="0.8"/>
+  <g transform="translate(540 1720) rotate(-8)">
+    <rect x="-330" y="-64" width="660" height="128" rx="24" fill="#0f766e" opacity="0.22" stroke="#80d5cb" stroke-width="3" stroke-dasharray="14 10"/>
+    <text x="0" y="-6" text-anchor="middle" fill="#80d5cb" font-family="Outfit,system-ui,sans-serif" font-size="40" font-weight="700">AWAITING DEVICE CAPTURE</text>
+    <text x="0" y="42" text-anchor="middle" fill="#5f8f89" font-family="Inter,system-ui,sans-serif" font-size="28">Capture links straight from a page</text>
+  </g>
+  <text x="540" y="2216" text-anchor="middle" fill="#3f5a58" font-family="Inter,system-ui,sans-serif" font-size="26">Placeholder &#183; replace with a real screenshot</text>
+</svg>

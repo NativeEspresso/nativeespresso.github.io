@@ -6,6 +6,12 @@ This file serves as the single source of truth for ongoing development, complete
 
 ## 🟢 1. Completed Work
 
+* [x] **Trans-Title Production Graduation, Echo Cleaner Live Cycle & VeloLoad Portal Onboarding (2026-12-07)**:
+  * Corrected stale lifecycle copy site-wide: Trans-Title now reads **Published on Google Play (v1.0.21)** with direct store CTAs (`trans-title/index.html` nav + hero + release section), and Echo Cleaner reads **Closed Testing Active** (`androidStatus: ClosedTesting`, cycle start `2026-12-04T00:00:00Z`) so the hero countdown shows real elapsed/remaining days instead of an expired window.
+  * Added **VeloLoad** as portfolio App #3: new `veloload/` folder (`index.html`, `privacy.html`, `terms.html`), bespoke `assets/veloload.css` theme (Outfit / Inter / IBM Plex Mono, deep-teal `#101414` ↔ `#F7FAF8` palette), `assets/media/veloload/` brand mark plus six labelled screenshot placeholders, a `product-card-3d` hub row, and an `APP_CONFIG["veloload"]` entry with `androidStatus: TestingQueue` so the tester-enrollment widget is live for recruiting.
+  * Taught the client to suppress un-planned platforms: `formatWindowsStatus()` now returns a `hidden` flag for `Hidden`, and `syncProductHeroPlatformBadges()` honours it, so VeloLoad shows Android only instead of a misleading "Windows (WinUI 3) In Planning" pill. `cloud-client.js` cache-busted to `?v=20261207f` across all four app/hub pages.
+  * Wrote VeloLoad legal pages from the app's own policy source, with explicit BitTorrent disclosure (peer/tracker/DHT IP exposure and piece upload) and terms that put content responsibility on the user. Copy stays IP-cloaked and avoids unimplemented claims (no reboot-resume, no ads or purchases).
+  * Refreshed `AGENT.md` (§2 tree, §3 routing, §4 new-app protocol incl. cloud registration + DB mirroring, §7 read-only boundaries, §8 status matrix + "the database wins" warning, §10 typography) and mirrored it in `Agents.md`.
 * [x] **Full Android Lifecycle, Single-Source Links, Recurring Check-In Reminders & Bulk Play Console Import**:
   * Added Android `Development` state (`Planning` -> `Development` -> `TestingQueue` -> `ClosedTesting` -> `TestingExtended` -> `ProductionApproved` -> `Published`), exact countdown start date+time + `Start Now` button, `ClosedTestingStarted` / `CountdownStarted` transition prompts on Save, and `AutoRemindersEnabled` + `ReminderIntervalDays` (default every 2 days) recurring engagement checks (`TesterEngagementTimer` + `LastReminderSentAt` / `ReminderCount` in Azure SQL).
   * Upgraded WinUI **Closed Testing Queue** to pull Web & Android links directly from **Apps & Links** (zero re-typing on approve), added **Bulk Import Play Console Testers** (`POST /api/studio/testers/bulk-import`), replaced placeholder `X` icons with `Assets/StudioIcon.png`, and added multi-platform status chips (`Win`, `iOS`, `macOS`, `Linux`) to **Overview** app cards.
@@ -101,6 +107,31 @@ This file serves as the single source of truth for ongoing development, complete
 
 ## ⚪ 3. Optional Future Enhancements & Proposals
 
+* [ ] **Open right now (2026-12-07) — requires Studio Control Center, not code**:
+  * Apply the Apps & Links values below in Studio Control Center. Until these rows exist, the live API keeps overriding the corrected static copy for Trans-Title and Echo Cleaner, and VeloLoad signup approval emails carry no install link.
+
+| Field | Trans-Title | Echo Cleaner | VeloLoad (new row) |
+|---|---|---|---|
+| `appId` | `trans-title` | `echo-cleaner` | `veloload` |
+| `appName` | `Trans-Title` | `Echo Cleaner` | `VeloLoad` |
+| `androidStatus` | `Published` | `ClosedTesting` | `TestingQueue` |
+| `joinWebUrl` | `https://play.google.com/store/apps/details?id=com.espressonative.transtitle` | `https://play.google.com/apps/testing/com.espressonative.echocleaner` | `https://play.google.com/apps/testing/com.espressonative.adm` |
+| `joinAndroidUrl` | `https://play.google.com/store/apps/details?id=com.espressonative.transtitle` | `https://play.google.com/store/apps/details?id=com.espressonative.echocleaner` | `https://play.google.com/apps/testing/com.espressonative.adm` |
+| `closedTestingStartDate` | **clear / blank** | `2026-12-04` `00:00` UTC | blank |
+| `closedTestingDays` | `14` | `14` | `14` |
+| `statusMessage` | blank | blank | blank |
+| `windowsStatus` | `Development` | `Planning` | `Hidden` ⚠ see blocker below |
+| `iosStatus` | `Roadmap` | `Planning` | `Hidden` |
+| `macosStatus` | `Roadmap` | `Hidden` | `Hidden` |
+| `linuxStatus` | `Roadmap` | `Hidden` | `Hidden` |
+| `latestVersion` | `1.0.21` | `0.0.1` | `0.0.1` |
+| `latestReleaseNotes` | Full on-device localization across the app, a dedicated in-player Preferences menu with a one-tap transcription shortcut, smoother live subtitle translation setup with offline downloads, faster studio start-up, and new in-library suggestions. | First closed-testing build: dual on-device acoustic engines, live before/after waveform auditioning, and one-tap voice cleanup. | Upcoming closed-testing build: multi-connection downloads, built-in torrent engine, resumable transfers and an in-app browser. |
+| `autoRemindersEnabled` | `true` | `true` | `true` |
+| `reminderIntervalDays` | `2` | `2` | `2` |
+
+  * **Blocker for the VeloLoad Windows pill:** `POST /api/studio/apps/upsert` validates `windowsStatus` against `Planning / Development / ClosedTesting / Published` only (`Functions/AdminFunctions.cs:138-141`), and the WinUI Windows dropdown (`Pages/AppsPage.xaml:428-433`) offers the same four — so `Hidden` is rejected with HTTP 400 even though `dbo.Apps.WindowsStatus NVARCHAR(32)` has no CHECK constraint and the frontend now renders `Hidden` as a suppressed pill. Two-line unblock (needs explicit approval, both are secondary projects): add `"Hidden"` to `allowedWindowsStatuses` and a `Not Planned (Hidden)` item to `WindowsStatusCombo`. Until then, leave VeloLoad Windows at `Planning` and expect the extra pill on `/veloload/`.
+  * Verified version evidence (2026-12-07): the public Play listing for `com.espressonative.transtitle` reports *Updated on Dec 3, 2026* and its *What's new* text matches the `1.0.21` snippet in `Trans-Title/RELEASE_NOTE.md` verbatim, so `latestVersion: 1.0.21` is correct in both the fallback registry and the DB row. The unchecked "submit to Production" box in that same file is stale bookkeeping.
+  * Replace the six labelled placeholders in `assets/media/veloload/` with real device captures (see [ROADMAP.md Tier 3](file:///c:/Projects/Web/Native-Espresso/ROADMAP.md)).
 * [ ] **Cataloged Future Web Enhancements (Proposal Roadmap)**:
   * Cataloged proposed website improvements, trust clarifications, lightweight SEO indexing, and post-launch media assets in [ROADMAP.md](file:///c:/Projects/Web/Native-Espresso/ROADMAP.md).
   * *Note: Kept as non-blocking proposals only; native mobile applications remain the primary engineering priority.*

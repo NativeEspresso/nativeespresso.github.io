@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — VeloLoad</title>
+<meta name="description" content="VeloLoad privacy policy: on-device transfer history, browser data, BitTorrent peer disclosure, permissions, retention and deletion.">
+<meta name="theme-color" content="#101414">
+<link rel="icon" href="../assets/media/veloload/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../assets/veloload.css?v=20261207">
+<script>(()=>{const t=localStorage.getItem("theme")||(window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t)})();</script>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="nav">
+  <div class="wrap nav-in">
+    <div class="nav-crumbs">
+      <a class="brand brand-parent" href="../index.html" title="Back to Native Espresso Home"><span>Native Espresso</span></a>
+      <span class="crumb-sep">/</span>
+      <a class="brand" href="index.html"><img src="../assets/media/veloload/icon.svg" width="24" height="24" style="border-radius:6px;object-fit:cover;" alt=""><span>VeloLoad</span></a>
+    </div>
+    <nav class="links" id="menu"><a href="index.html#features">Features</a><a href="index.html#beta-queue">Tester Queue</a><a href="terms.html">Terms</a><a class="btn btn-sm btn-primary" href="mailto:native.espresso@gmail.com">Contact</a></nav>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <button class="theme-toggle" aria-label="Toggle theme" title="Toggle light/dark mode"></button>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main class="section legal">
+  <div class="wrap legal-in">
+    <aside class="toc mono" aria-label="On this page">
+      <b>On this page</b>
+      <a href="#local">Data stored on your device</a><a href="#network">Websites, downloads &amp; BitTorrent</a><a href="#perm">Permissions and reports</a><a href="#retain">Retention and deletion</a><a href="#children">Children</a><a href="#changes">Changes</a><a href="#contact">Contact</a>
+    </aside>
+    <article class="doc">
+      <p class="kicker">Legal</p>
+      <h1>Privacy Policy</h1>
+      <p class="chip mono">Effective 7 December 2026 · VeloLoad for Android</p>
+
+      <p>This policy applies to <strong>VeloLoad</strong>, the Android file and torrent manager published by Native Espresso.</p>
+
+      <h2 id="local">1. Data stored on your device</h2>
+      <p>VeloLoad uses download links and any request settings you supply in order to transfer files. The app stores its transfer history, bookmarks, browser history, browser site data, and app settings <strong>on your device</strong>. VeloLoad does not send this data to developer-operated servers, and it has no accounts and no analytics SDK.</p>
+      <p>App data is excluded from Android app backups and device transfer, so your history and browser data are not copied to a new device automatically. Files you export to a shared or external folder follow that location’s own backup and sharing settings.</p>
+
+      <h2 id="network">2. Websites, downloads, and BitTorrent</h2>
+      <p>The websites and download servers you use receive the requests you make, including your IP address and any credentials or cookies applicable to that request. Those services handle your data under their own policies, which this policy does not cover.</p>
+      <p>BitTorrent behaves differently from a plain download, and you should understand it before starting a torrent:</p>
+      <ul>
+        <li><strong>Other peers can see your IP address.</strong> During a torrent, your address is exchanged with the other devices sharing that file, and with any trackers or distributed hash table nodes involved in finding them.</li>
+        <li><strong>Torrent identifiers are visible.</strong> The peers you connect to learn which file you are transferring.</li>
+        <li><strong>VeloLoad uploads pieces of what it downloads.</strong> Sharing completed pieces back to other peers is how the protocol works. You can cap upload speed and limit seeding in Settings, but you cannot make torrenting one-way.</li>
+        <li><strong>Your network operator can see the transfer.</strong> They may see volume and destinations even where the contents are not readable.</li>
+      </ul>
+      <p>If any of this is unacceptable for your situation, use plain HTTP/HTTPS downloads instead of torrents, or do not use the torrent feature.</p>
+
+      <h2 id="perm">3. Permissions and reports</h2>
+      <p>VeloLoad uses Android storage access to save and open the files you choose, and asks for notification access to display transfer progress and alerts. It does not request contact, location, camera, or microphone access.</p>
+      <p>If you use <em>Report a problem</em>, you choose whether to share a description, a link, an attachment, or diagnostic logs, and that report leaves your device through the app you select. Diagnostic logs are held in memory and are excluded from reports by default. The app you choose, and whoever you send the report to, may retain the information you share.</p>
+      <p>If you use the optional support form on the VeloLoad website, only what you explicitly submit — your message, an optional contact email, and any screenshot, clip, or log you attach — is transmitted to our backend hosted on Microsoft Azure and stored in Azure database and storage. Attaching a screenshot is always your decision; check that it does not show content you did not intend to share.</p>
+
+      <h2 id="retain">4. Retention and deletion</h2>
+      <p>VeloLoad retains on-device records until you delete them or clear the app’s storage:</p>
+      <ul>
+        <li>Delete individual transfers and their files from the <strong>Queue</strong> and <strong>Files</strong> screens.</li>
+        <li>To erase history, browser data, and settings together, clear storage for VeloLoad in Android Settings.</li>
+        <li>Delete copies you saved to shared storage or external folders separately; the app cannot reach them for you.</li>
+        <li>Diagnostic logs are discarded when the app process ends.</li>
+      </ul>
+      <p>Support messages you send from the website are kept only to resolve your report and are deleted on request (maximum 24 months). To request deletion, email <a href="mailto:native.espresso@gmail.com?subject=VeloLoad%20data%20deletion%20request">native.espresso@gmail.com</a> with the subject “Data deletion request”; we delete the submitted messages, contact details and attachments on our Azure backend within 30 days and confirm by email. We hold nothing else about you.</p>
+
+      <h2 id="children">5. Children</h2>
+      <p>VeloLoad is not directed at children under 13 and does not knowingly collect their data.</p>
+
+      <h2 id="changes">6. Changes to this policy</h2>
+      <p>We may update this policy as the app evolves. The effective date above will change, and material changes will be noted in the app’s release notes.</p>
+
+      <h2 id="contact">7. Contact</h2>
+      <p>Native Espresso — <a href="mailto:native.espresso@gmail.com">native.espresso@gmail.com</a>. For any privacy question or deletion request, email us; we respond within a reasonable time. You can also reach us through the developer contact listed for VeloLoad on Google Play.</p>
+    </article>
+  </div>
+</main>
+<footer class="footer"><div class="wrap foot-base mono">© <span id="yr"></span> Native Espresso · <a href="index.html">VeloLoad</a> · <a href="../index.html">All Projects</a> · <a href="terms.html">Terms</a></div></footer>
+<script src="../assets/main.js?v=20261207"></script>
+</body>
+</html>

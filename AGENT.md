@@ -32,6 +32,7 @@ nativeespresso.github.io/
 │   ├── company.css              <-- Company Hub Atelier theme
 │   ├── trans-title.css          <-- Trans-Title Studio Console theme
 │   ├── style.css                <-- Echo Cleaner Acoustic Studio theme
+│   ├── veloload.css             <-- VeloLoad Bandwidth Console theme
 │   ├── spatial-ui.css           <-- 3D Tilt Phone Stage, Studio Workbenches, Reviews & Floating Dock
 │   ├── media/                   <-- Verified product icons & high-res mobile screenshots
 │   ├── main.js                  <-- Shared animations, 3D tilt, workbenches, accordion & Lightbox
@@ -44,6 +45,11 @@ nativeespresso.github.io/
 │
 ├── trans-title/                 <-- LEVEL 2: App #2 (Trans-Title)
 │   ├── index.html               <-- App landing page + feature overview
+│   ├── privacy.html             <-- App-specific Privacy Policy (Google Play requirement)
+│   └── terms.html               <-- App-specific Terms of Service
+│
+├── veloload/                    <-- LEVEL 2: App #3 (VeloLoad — Closed Testing recruiting)
+│   ├── index.html               <-- App landing page + tester recruitment queue
 │   ├── privacy.html             <-- App-specific Privacy Policy (Google Play requirement)
 │   └── terms.html               <-- App-specific Terms of Service
 │
@@ -68,6 +74,9 @@ GitHub Pages natively serves directory roots, enabling clean URLs for marketing 
 | **Trans-Title Showcase** | `https://nativeespresso.github.io/trans-title/` | `/trans-title/index.html` |
 | **Trans-Title Privacy Policy** | `https://nativeespresso.github.io/trans-title/privacy.html` | `/trans-title/privacy.html` |
 | **Trans-Title Terms** | `https://nativeespresso.github.io/trans-title/terms.html` | `/trans-title/terms.html` |
+| **VeloLoad Showcase** | `https://nativeespresso.github.io/veloload/` | `/veloload/index.html` |
+| **VeloLoad Privacy Policy** | `https://nativeespresso.github.io/veloload/privacy.html` | `/veloload/privacy.html` |
+| **VeloLoad Terms** | `https://nativeespresso.github.io/veloload/terms.html` | `/veloload/terms.html` |
 
 ---
 
@@ -79,19 +88,25 @@ When adding a new application to the portfolio (e.g., `voice-scribe`), adhere to
    Create a new folder at the repository root using lowercase kebab-case (e.g., `voice-scribe/`).
 
 2. **Scaffold the App Files**:
-   * `index.html`: Product showcase, features, workflow, and beta signup. Reference `../assets/style.css` and `../assets/main.js`. Include a breadcrumb link to the company hub (`../index.html`).
-   * `privacy.html`: Legal disclosure tailored for Google Play Store policies. Disclose offline/on-device AI processing, third-party SDKs (AdMob, Play Billing), and data deletion contact (`native.espresso@gmail.com`).
-   * `terms.html`: App-specific terms of service.
+   * `index.html`: Product showcase, features, workflow, and tester recruitment queue. Reference the app's own theme (`../assets/<app>.css`) **plus** `../assets/spatial-ui.css` and `../assets/main.js`, and add `../assets/cloud-client.js` on `index.html` only. Include the synchronous theme bootloader, a `?v=YYYYMMDD[x]` cache-buster on every asset, and a breadcrumb link to the company hub (`../index.html`).
+   * `privacy.html`: Legal disclosure tailored for Google Play Store policies. Disclose offline/on-device processing, third-party SDKs (AdMob, Play Billing), network-level exposure (IP addresses, peers, trackers), and data deletion contact (`native.espresso@gmail.com`).
+   * `terms.html`: App-specific terms of service, including any protocol behaviour users must consent to (e.g. torrent seeding uploads).
+   * `assets/media/<app>/`: App icon plus real device screenshots. If captures are unavailable yet, ship clearly labelled placeholder art and state that on the page.
 
 3. **Register on the Company Hub**:
-   Open root `index.html` and add a new `<article class="project-card reveal">` inside the `.spotlight-grid` section, linking to:
-   * App Page: `voice-scribe/`
-   * Privacy Policy: `voice-scribe/privacy.html`
-   * Terms: `voice-scribe/terms.html`
+   Add a `<article class="product-card-3d reveal" data-product-row="<app-id>">` card to the product list in root `index.html` — icon, `pc3d-plat-pill` matrix (`data-platform-android` / `-windows` / `-ios` / `-macos` / `-linux`, with unsupported platforms `hidden`), description, actions to `<app-id>/` and `<app-id>/#beta-queue`, and the `pc3d-shot` preview pair. Add the app to the footer Products and Legal columns and to the support hint.
 
-4. **Verify Contact & Links**:
+4. **Register in the Cloud Client (`assets/cloud-client.js`)**:
+   Add an `APP_CONFIG["<app-id>"]` entry (`name`, `pageUrl`, `subtitle`, `badge`, `androidStatus`, per-platform statuses, `accent`, `platforms`, `joinWebUrl`, `joinAndroidUrl`, `closedTestingStartDate`, `closedTestingDays`, `latestVersion`, `latestReleaseNotes`, `pill`). This is the offline fallback the pages hydrate from, and for an app with no database row it is the only source of truth. Bump the `?v=` suffix on `cloud-client.js` across every page that loads it afterwards.
+
+5. **Mirror in the Database**:
+   Create/refresh the `dbo.Apps` row (Studio Control Center → **Apps & Links**, or `/api/studio/*`) with the same values. **The live API overrides `APP_CONFIG` on every load**, so skipping this step leaves the portal showing stale status, an expired countdown, or an enrollment widget for a published app.
+
+6. **Verify Contact & Links**:
    * Ensure all user-facing contact buttons and emails reference `native.espresso@gmail.com`.
-   * Test relative paths for styles (`../assets/style.css`), scripts (`../assets/main.js`), and navigation links.
+   * Test relative paths for styles (`../assets/<app>.css`), scripts (`../assets/main.js`), media, and navigation links.
+   * Load each page from a local static server and confirm hydration, hidden platform pills, and that no `404`s appear in the network log.
+   * Public copy must obey the IP Cloaking Rule (§9) and must not promise behaviour the source does not implement.
 
 ---
 
@@ -140,9 +155,17 @@ The following local repositories are secondary reference projects containing the
   * **Trans-Title (Windows Desktop / WinUI 3)**: Native Windows App SDK / WinUI 3 desktop application source code for high-performance media playback, offline voice processing, and local media indexing.
 * `C:\Projects\KMP\Echo-Cleaner` `[READ_ONLY]`
   * **Echo Cleaner**: Kotlin Multiplatform / Android source code for on-device neural audio enhancement, acoustic de-reverberation, and noise suppression.
+* `C:\Projects\Android\Android-Download-Manager` `[READ_ONLY]`
+  * **VeloLoad**: Native Android (Kotlin / Jetpack Compose / Material 3) source for the multi-connection download engine, built-in torrent stack, in-app browser and file library. Package `com.espressonative.adm`.
+* `C:\Projects\KMP\Caption-Studio` `[READ_ONLY]`
+  * **Captions-Studio (Auto Captions)**: Kotlin Multiplatform caption generation and translation engine. Not yet published on this portal — R&D only.
+* `C:\Projects\Android\FFmpeg-Android`, `C:\Projects\KMP\Native-Espresso-Ads` `[READ_ONLY]`
+  * **Shared SDKs consumed by the products** (native media/audio processing and ads+consent). Published as GitHub Packages artifacts; never edited from this workspace.
 
 > [!IMPORTANT]
-> **Strict Read-Only Access**: Treat `C:\Projects\Android\Trans-Title`, `C:\Projects\WinUI\Trans-Title`, and `C:\Projects\KMP\Echo-Cleaner` strictly as read-only secondary references (`[READ_ONLY]`). Do not run write, edit, stage, or git operations against those project paths from the `Native-Espresso` web workspace.
+> **Strict Read-Only Access**: Every consumer product repository listed above is a `[READ_ONLY]` reference. Do not run write, edit, stage, or git operations against those project paths from the `Native-Espresso` web workspace. If a website change genuinely requires editing a consumer app, stop and request explicit, separate permission for that specific file change first.
+>
+> The two first-party projects (`Native-Espresso-Backend`, WinUI `Native-Espresso`) **may** be edited when necessary, but only after declaring the intended change and receiving explicit acknowledgement — never silently.
 
 ---
 
@@ -161,15 +184,22 @@ Each supported platform tracks its own independent publication lifecycle status:
 
 ### Current Portfolio Platform Statuses:
 * **Trans-Title**:
-  * `Android`: **`Production-Approved`** (Closed Testing completed; `v1.0.20` candidate preparing initial Google Play Production rollout)
+  * `Android`: **`Published`** (Live on Google Play production at `v1.0.21`; Closed Testing ended — direct install, no invite gate)
   * `Windows (WinUI 3)`: **`Development`** (Native Windows desktop app at `C:\Projects\WinUI\Trans-Title`, replacing an earlier JavaFX player prototype)
   * `iOS`: **`Roadmap`** (Planned after Apple Mac hardware provisioning)
   * `macOS`: **`Roadmap`** (Planned alongside iOS on Mac hardware)
   * `Linux`: **`Roadmap`** (Planned as engineering capacity allows)
 * **Echo Cleaner**:
-  * `Android`: **`Testing Queue / Closed Testing Preparation`** (Finalizing for Google Play Closed Testing release)
+  * `Android`: **`Closed-Testing`** (Active since 4 December 2026, `v0.0.1`; recruitment stays open during the cycle)
   * `iOS`: **`Planning`**
   * `Windows / Others`: **`Planning`**
+* **VeloLoad**:
+  * `Android`: **`Testing Queue / Beta Waitlist`** (Feature-complete, recruiting closed testers at `nativeespresso.github.io/veloload/#beta-queue`; not yet submitted to Play)
+  * `Windows / iOS / macOS / Linux`: **`Hidden`** (Not planned — the pill is suppressed rather than shown as "Roadmap")
+* **Captions-Studio (Auto Captions)**: Internal R&D only — not represented on the portal yet. When it graduates, add the folder, an `APP_CONFIG` entry, and a hub card together.
+
+> [!IMPORTANT]
+> **The database wins.** `assets/cloud-client.js` merges `GET /api/apps` over the built-in `APP_CONFIG` fallback on every page load, so a stale `dbo.Apps` row silently overrides correct static copy. Any status change here must also be applied in Studio Control Center → **Apps & Links** (or via `/api/studio/*`), otherwise visitors keep seeing the old lifecycle, an expired countdown, and a live tester-enrollment widget.
 
 ---
 
@@ -214,7 +244,7 @@ Replace all technical implementation details with benefit-driven, high-level, pr
 
 ## 10. Multi-Theme Architecture (Light & Dark Mode) & Typography Tokens
 
-The website supports instant light and dark mode switching across all 7 pages with persistent user preferences (`localStorage`) and system scheme fallback (`prefers-color-scheme`).
+The website supports instant light and dark mode switching across all 9 pages with persistent user preferences (`localStorage`) and system scheme fallback (`prefers-color-scheme`).
 
 ### Typography & Palette Mapping by Context:
 
@@ -223,6 +253,7 @@ The website supports instant light and dark mode switching across all 7 pages wi
 | **Native Espresso** *(Company Hub)* | Display / Headings<br>Body Copy<br>Monospace | `"Space Grotesk"`<br>`"Plus Jakarta Sans"`<br>`"JetBrains Mono"` | Bg: `#05070D`<br>Surface: `#0A0E1A`<br>Espresso Gold: `#F59E0B`<br>Text: `#EDF2FC` | Bg: `#F8FAFC`<br>Surface: `#FFFFFF`<br>Espresso Amber: `#D97706`<br>Text: `#090D16` |
 | **Trans-Title** *(Multimedia Suite)* | Wordmark<br>Headings / Titles<br>Body / Metadata<br>Readouts / Stats | `"Bree Serif"`<br>`"Plus Jakarta Sans"`<br>`"Inter"`<br>`"Share Tech Mono"` | Bg: `#0C0C0E` (OLED)<br>Surface: `#141416`<br>Primary: `#9B72E8` (Lavender)<br>Secondary: `#4FD1C5` (Teal) | Bg: `#F8F9FA`<br>Surface: `#FFFFFF`<br>Primary: `#7A45C4` (Purple)<br>Secondary: `#0E9C90` (Deep Teal) |
 | **Echo Cleaner** *(Acoustic Studio)* | App Logo<br>Headings / Titles<br>Body / Controls<br>Telemetry / dB | `"Orbitron"`<br>`"Archivo"`<br>`"Manrope"`<br>`"Fira Code"` | Bg: `#0D1117`<br>Surface: `#161B22`<br>Primary: `#22D3EE` (Acoustic Cyan)<br>Noise: `#34D399` | Bg: `#F3F6F9`<br>Surface: `#FFFFFF`<br>Primary: `#0891B2` (Deep Cyan)<br>Noise: `#10B981` |
+| **VeloLoad** *(Bandwidth Console)* | Wordmark / Headings<br>Body / Filenames<br>Speeds / Sizes / Hashes | `"Outfit"`<br>`"Inter"`<br>`"IBM Plex Mono"` | Bg: `#101414`<br>Surface: `#1c2020`<br>Primary: `#80D5CB` (Console Teal)<br>Verified: `#62DF7D` (Mint) | Bg: `#F7FAF8`<br>Surface: `#FFFFFF`<br>Primary: `#005C55` (Deep Teal)<br>Verified: `#006E2D` |
 
 ### Zero-Flash Theme Bootstrapping:
 Every HTML document includes a synchronous, render-blocking `<script>` inside `<head>`:

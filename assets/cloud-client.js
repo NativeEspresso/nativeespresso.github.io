@@ -435,47 +435,71 @@
       name: "Trans-Title",
       pageUrl: "trans-title/",
       subtitle: "On-Device Multimedia & AI Studio",
-      badge: "Android: Production Approved (v1.0.20) · Windows (WinUI 3): Development",
-      androidStatus: "ProductionApproved",
+      badge: "Android: Published on Google Play (v1.0.21) · Windows (WinUI 3): Development",
+      androidStatus: "Published",
       windowsStatus: "Development",
       iosStatus: "Roadmap",
       macosStatus: "Roadmap",
       linuxStatus: "Roadmap",
       accent: "var(--magenta, #f43f7b)",
-      platforms: ["Android (Approved)", "Windows (WinUI 3 Beta)"],
-      joinWebUrl: "https://play.google.com/apps/testing/com.espressonative.transtitle",
+      platforms: ["Android (Live)", "Windows (WinUI 3 Beta)"],
+      joinWebUrl: "https://play.google.com/store/apps/details?id=com.espressonative.transtitle",
       joinAndroidUrl: "https://play.google.com/store/apps/details?id=com.espressonative.transtitle",
       closedTestingStartDate: null,
       closedTestingDays: 14,
       statusMessage: null,
       microsoftStoreUrl: null,
       windowsWingetId: null,
-      latestVersion: "1.0.20",
-      latestReleaseNotes: "New Fix & Repair Studio with 3 non-destructive on-device repair modes (Quick, Sound, and Full), expanded smooth playback & folder thumbnails for uncommon high-res video formats, Extract Streams from any video, 3D layered adaptive folder cards, Subtitle Viewer fonts, Pro multi-format & burned-in video export, and smoother folder return navigation.",
+      latestVersion: "1.0.21",
+      latestReleaseNotes: "Full on-device localization across the app, a dedicated in-player Preferences menu with a one-tap transcription shortcut, smoother live subtitle translation setup with offline downloads, faster studio start-up, and new in-library suggestions.",
       latestUpdatePublishedAt: null,
-      pill: "Active"
+      pill: "Live"
     },
     "echo-cleaner": {
       name: "Echo Cleaner",
       pageUrl: "echo-cleaner/",
       subtitle: "On-Device Neural Audio Enhancement Engine",
-      badge: "Android: Closed Testing Queue (Finalizing)",
-      androidStatus: "TestingQueue",
+      badge: "Android: Closed Testing Active (v0.0.1)",
+      androidStatus: "ClosedTesting",
       windowsStatus: "Planning",
       iosStatus: "Planning",
       macosStatus: "Hidden",
       linuxStatus: "Hidden",
       accent: "var(--cyan, #22d3ee)",
-      platforms: ["Android (Closed Testing Queue)", "iOS (Planning Waitlist)"],
-      joinWebUrl: null,
-      joinAndroidUrl: null,
+      platforms: ["Android (Closed Testing)", "iOS (Planning Waitlist)"],
+      joinWebUrl: "https://play.google.com/apps/testing/com.espressonative.echocleaner",
+      joinAndroidUrl: "https://play.google.com/store/apps/details?id=com.espressonative.echocleaner",
+      closedTestingStartDate: "2026-12-04T00:00:00Z",
+      closedTestingDays: 14,
+      statusMessage: null,
+      microsoftStoreUrl: null,
+      windowsWingetId: null,
+      latestVersion: "0.0.1",
+      latestReleaseNotes: "First closed-testing build: dual on-device acoustic engines, live before/after waveform auditioning, and one-tap voice cleanup.",
+      latestUpdatePublishedAt: null,
+      pill: "Active"
+    },
+    "veloload": {
+      name: "VeloLoad",
+      pageUrl: "veloload/",
+      subtitle: "Fast File & Torrent Download Manager",
+      badge: "Android: Recruiting Closed Testers · Windows: Not Planned",
+      androidStatus: "TestingQueue",
+      windowsStatus: "Hidden",
+      iosStatus: "Hidden",
+      macosStatus: "Hidden",
+      linuxStatus: "Hidden",
+      accent: "var(--velo-teal, #80d5cb)",
+      platforms: ["Android (Closed Testing Queue)"],
+      joinWebUrl: "https://play.google.com/apps/testing/com.espressonative.adm",
+      joinAndroidUrl: "https://play.google.com/apps/testing/com.espressonative.adm",
       closedTestingStartDate: null,
       closedTestingDays: 14,
       statusMessage: null,
       microsoftStoreUrl: null,
       windowsWingetId: null,
-      latestVersion: null,
-      latestReleaseNotes: null,
+      latestVersion: "0.0.1",
+      latestReleaseNotes: "Upcoming closed-testing build: multi-connection downloads, built-in torrent engine, resumable transfers and an in-app browser.",
       latestUpdatePublishedAt: null,
       pill: "Queue"
     }
@@ -507,6 +531,7 @@
       case "published": return { label: "Published on Microsoft Store", tagClass: "active" };
       case "closedtesting": return { label: "Closed Testing (Beta)", tagClass: "queue" };
       case "development": return { label: "In Active Development", tagClass: "dev" };
+      case "hidden": return { label: "Not Planned", tagClass: "", hidden: true };
       default: return { label: "In Planning", tagClass: "" };
     }
   }
@@ -991,7 +1016,7 @@
       const aText = aMeta.label.replace(/^Android:\s*/i, "");
 
       applyPlatformTagState(container.querySelector("[data-platform-android]"), "Android", aText, aMeta.tagClass, false);
-      applyPlatformTagState(container.querySelector("[data-platform-windows]"), "Windows (WinUI 3)", wMeta.label, wMeta.tagClass, false);
+      applyPlatformTagState(container.querySelector("[data-platform-windows]"), "Windows (WinUI 3)", wMeta.label, wMeta.tagClass, Boolean(wMeta.hidden));
 
       const iosMeta = formatGenericPlatformStatus(cfg.iosStatus);
       applyPlatformTagState(container.querySelector("[data-platform-ios]"), "iOS", iosMeta.label, iosMeta.tagClass, iosMeta.hidden);

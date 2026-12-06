@@ -2,7 +2,8 @@
 
 > [!IMPORTANT]
 > **Status: PROPOSAL ONLY — NOT IMMEDIATE WORK ITEMS**  
-> **Core Production Priority:** Native mobile and desktop applications (**Trans-Title** and **Echo Cleaner**) are the primary products. The web portal currently fulfills its primary objectives: hosting Google Play Closed Testing flows, dynamic platform matrices, privacy policies, terms of service, and direct tester communication.  
+> **Core Production Priority:** Native mobile and desktop applications (**Trans-Title**, **Echo Cleaner**, and **VeloLoad**) are the primary products. The web portal currently fulfills its primary objectives: hosting Google Play Closed Testing flows, dynamic platform matrices, privacy policies, terms of service, and direct tester communication.  
+> Snapshot as of 2026-12-07: Trans-Title is **live on Google Play at v1.0.21**, Echo Cleaner is **mid Closed Testing** (cycle opened 2026-12-04), and VeloLoad is **recruiting closed testers** at `/veloload/`. Portal status only stays accurate while `dbo.Apps` matches — see AGENT.md §8.
 > The items below represent cataloged feedback, low-effort refinements, and future marketing enhancements to be implemented incrementally over time as app releases stabilize.
 
 ---
@@ -20,8 +21,9 @@
 ```mermaid
 flowchart TD
     subgraph Current ["Current Focus (100% Bandwidth)"]
-        A["Trans-Title (Production Approved · v1.0.20)"]
-        B["Echo Cleaner (AI Audio Studio)"]
+        A["Trans-Title (Published on Google Play · v1.0.21)"]
+        B["Echo Cleaner (Closed Testing Active · v0.0.1)"]
+        C["VeloLoad (Recruiting Closed Testers)"]
     end
 
     subgraph ProposedWeb ["Proposed Web Roadmap (Phased Over Time)"]
@@ -56,7 +58,7 @@ flowchart TD
 
 * [ ] **Search Engine Indexing Files**:
   * Create `robots.txt` allowing standard search crawlers with a reference to the sitemap.
-  * Generate `sitemap.xml` cataloging the studio hub (`/`), Trans-Title suite (`/trans-title/`), Echo Cleaner studio (`/echo-cleaner/`), and all legal pages.
+  * Generate `sitemap.xml` cataloging the studio hub (`/`), Trans-Title suite (`/trans-title/`), Echo Cleaner studio (`/echo-cleaner/`), VeloLoad (`/veloload/`), and all legal pages.
 * [ ] **Social Graph & Open Graph Metadata (`og:image`)**:
   * Add dedicated `<meta property="og:image">` and Twitter card tags pointing to existing brand assets (`assets/branding/header-image.jpg`) so shared links on Discord, LinkedIn, X, and forums render rich preview cards.
 * [ ] **Structured Data (JSON-LD)**:
@@ -67,14 +69,17 @@ flowchart TD
 ### Tier 3: Post-Launch Visual Marketing Assets
 *Medium effort — strictly deferred until applications achieve public Google Play release and visual lock.*
 
+* [ ] **VeloLoad Real Device Screenshots (Replaces Placeholders)**:
+  * `assets/media/veloload/01-active-queue` … `06-settings` are labelled SVG placeholders (`.svg`, 1080×2280). Capture genuine device screenshots and drop them in with the same base names, then update `data-shot-src` / `data-lightbox-src` extensions and remove the "placeholder" wording from `veloload/index.html` and the hub card.
 * [ ] **Short Product Demonstration Videos (30–60s)**:
   * Record short, high-frame-rate UI clips once UI layouts are frozen:
     * **Trans-Title:** 4-studio workflow showcase (Transcribe → Translate → Cross-Play Lip-Sync → Wave Player).
     * **Echo Cleaner:** Before/after real-time neural echo removal and voice clarity enhancement.
+    * **VeloLoad:** Split-connection download racing to completion, then a magnet link resolving into a selective file pick.
   * Host lightweight WebM/MP4 clips or silent looping UI previews to avoid third-party video tracker bloat.
-* [ ] **Public Store Badges & Version Changelogs**:
-  * Replace Closed Testing enrollment widgets with official Google Play (and future Microsoft Store) download badges upon public production approval.
-  * Add a compact release changelog linking to version notes.
+* [x] **Public Store Badges & Version Changelogs**:
+  * **Done for Trans-Title (v1.0.21):** the enrollment widget now resolves to a direct **Get it on Google Play** install path, and the nav/hero CTAs link to the store listing.
+  * Still open for Echo Cleaner (mid Closed Testing) and VeloLoad (queue) — replace their widgets with Play badges on production approval.
 
 ---
 
