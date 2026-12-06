@@ -514,6 +514,12 @@
     return s !== "published" && s !== "productionapproved" && s !== "development";
   }
 
+  // Public store listing exists — visitors are shoppers, not testers, so suppress tester-program framing.
+  function isPubliclyAvailable(cfg) {
+    const s = (cfg?.androidStatus || "").toLowerCase();
+    return s === "published" || s === "productionapproved";
+  }
+
   function formatStatusBadge(androidStatus) {
     switch ((androidStatus || "").toLowerCase()) {
       case "closedtesting": return { label: "Android: Closed Testing Active", pill: "Active", tagClass: "active" };
@@ -1640,10 +1646,32 @@
     const ver = (cfg?.latestVersion || "").trim();
     if (!ver) return "";
 
+    const updateUrl = cfg.joinAndroidUrl || cfg.joinWebUrl || "";
+
+    if (isPubliclyAvailable(cfg)) {
+      const liveNotes = (cfg.latestReleaseNotes || "").trim() || "Refined performance, studio improvements, and a smoother day-to-day experience are now live on Google Play.";
+      return `
+      <div class="update-alert-banner">
+        <div class="update-alert-main">
+          <span class="update-alert-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Latest Release · v${escapeHtml(ver)}
+          </span>
+          <h4>New in ${escapeHtml(cfg.name)} v${escapeHtml(ver)}</h4>
+          <p>${escapeHtml(liveNotes)}</p>
+        </div>
+        ${updateUrl ? `
+          <div class="update-alert-actions">
+            <a href="${escapeHtml(updateUrl)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Get it on Google Play ↗</a>
+          </div>
+        ` : ""}
+      </div>
+    `;
+    }
+
     const notes = (cfg.latestReleaseNotes || "").trim() || "Stability refinements, faster performance, and studio improvements are now approved on Google Play.";
     const isApproved = ticket && (ticket.status || "").toLowerCase() === "approved";
     const onLatest = isApproved && ticket.installConfirmed && ticket.installedVersion && ticket.installedVersion.toLowerCase() === ver.toLowerCase();
-    const updateUrl = cfg.joinAndroidUrl || cfg.joinWebUrl || "";
 
     return `
       <div class="update-alert-banner">
@@ -1699,12 +1727,6 @@
     containers.forEach((container) => {
       const appId = container.getAttribute("data-app-id") || "trans-title";
       if (!APP_CONFIG[appId]) return;
-      if (pendingCheckin && pendingCheckin.email) {
-        recordTesterEngagement(pendingCheckin.email, appId, pendingCheckin.action, pendingCheckin.version).then((res) => {
-          if (res?.message) deepLinkToast = res.message;
-          renderProductBetaShell(container, appId);
-        });
-      }
       renderProductBetaShell(container, appId);
     });
 
@@ -1743,6 +1765,10 @@
             }
           }
         }
+        if (pendingCheckin && pendingCheckin.email && !isPubliclyAvailable(cfg)) {
+          const res = await recordTesterEngagement(pendingCheckin.email, appId, pendingCheckin.action, pendingCheckin.version);
+          if (res?.message) deepLinkToast = res.message;
+        }
         renderProductBetaShell(container, appId);
       }
     });
@@ -1772,7 +1798,7 @@
 
     container.innerHTML = `
       <div class="release-hub-stack">
-        ${deepLinkToast ? `<div class="alert-success" style="margin-bottom:14px;"><b>✓ Activity Logged</b><p>${escapeHtml(deepLinkToast)}</p></div>` : ""}
+        ${deepLinkToast && !isPubliclyAvailable(cfg) ? `<div class="alert-success" style="margin-bottom:14px;"><b>✓ Activity Logged</b><p>${escapeHtml(deepLinkToast)}</p></div>` : ""}
         ${noticeHtml}
         ${updateBannerHtml}
         ${publicInstallHtml}

@@ -201,6 +201,8 @@ Each supported platform tracks its own independent publication lifecycle status:
 > [!IMPORTANT]
 > **The database wins.** `assets/cloud-client.js` merges `GET /api/apps` over the built-in `APP_CONFIG` fallback on every page load, so a stale `dbo.Apps` row silently overrides correct static copy. Any status change here must also be applied in Studio Control Center → **Apps & Links** (or via `/api/studio/*`), otherwise visitors keep seeing the old lifecycle, an expired countdown, and a live tester-enrollment widget.
 
+**Published apps are products, not test tracks.** `isPubliclyAvailable(cfg)` (`androidStatus` of `Published` or `ProductionApproved`) gates out tester-program chrome: the version banner renders as a product changelog (`Latest Release · vX` + `New in <App> vX` + a single *Get it on Google Play* CTA) instead of `Approved Update Live` / `✓ I Updated to vX`, and `?checkin=` engagement links neither POST to `/api/testers/engagement` nor show the `Activity Logged` toast. Keep that separation when adding surfaces — a visitor who has never heard of the tester program should never see their own imagined queue state. Apps in `TestingQueue` / `ClosedTesting` / `TestingExtended` keep the full tester flow.
+
 ---
 
 ## 9. Modular Styling Architecture (Company vs. App-Level Themes)

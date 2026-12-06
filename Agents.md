@@ -25,6 +25,7 @@ Please refer to the primary guide: [AGENT.md](file:///c:/Projects/Web/Native-Esp
      * **Echo Cleaner**: `Android: Closed Testing Active (v0.0.1 · cycle started 2026-12-04)` | `Windows: Planning` | `iOS: Planning` | `macOS / Linux: Hidden until scheduled`
      * **VeloLoad**: `Android: Testing Queue — recruiting closed testers` | `Windows / iOS / macOS / Linux: Hidden (not planned)`
    * **The `dbo.Apps` row overrides the static page and the `APP_CONFIG` fallback on every load.** Any status change must be applied in Studio Control Center → Apps & Links too, or visitors keep seeing stale lifecycle state, expired countdowns, and enrollment widgets for already-published apps.
+   * **Published apps render as products, not test tracks.** `isPubliclyAvailable()` (`Published` / `ProductionApproved`) swaps the tester version banner for a `Latest Release · vX` changelog with a single Play CTA, and ignores `?checkin=` engagement links entirely. Apps still in queue or closed testing keep the tester flow.
 3. **Strict IP Protection (IP Cloaking Rule)**:
    * **NEVER** expose internal library names or models (`FFmpeg`, `ONNX`, `DeepFilterNet`, `Whisper`, `GGML`, `ML Kit`, `JNI`, etc.) in public user-facing text.
    * Always use proprietary, benefit-driven terms (e.g. *Proprietary On-Device Neural Engine*, *Hardware-Accelerated DSP*, *4-Tier Speech Accuracy*).
