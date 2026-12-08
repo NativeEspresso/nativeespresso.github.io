@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy — VeloLoad</title>
-<meta name="description" content="VeloLoad privacy policy: on-device transfer and browser records, what download servers, trackers and DHT nodes see, permissions, website tester signups, retention and deletion.">
+<meta name="description" content="VeloLoad privacy policy: on-device transfer and browser records, what download servers, trackers and DHT nodes see, permissions, website tester signups, how submissions are secured, retention and deletion.">
 <meta name="theme-color" content="#101414">
 <link rel="icon" href="../assets/media/veloload/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,7 +32,7 @@
   <div class="wrap legal-in">
     <aside class="toc mono" aria-label="On this page">
       <b>On this page</b>
-      <a href="#local">Data stored on your device</a><a href="#network">What servers see</a><a href="#torrent">What BitTorrent exposes</a><a href="#browser">In-app browser data</a><a href="#perm">Permissions and notifications</a><a href="#reports">Reports you send</a><a href="#website">This website</a><a href="#retain">Retention and deletion</a><a href="#children">Children</a><a href="#changes">Changes</a><a href="#contact">Contact</a>
+      <a href="#local">Data stored on your device</a><a href="#network">What servers see</a><a href="#torrent">What BitTorrent exposes</a><a href="#browser">In-app browser data</a><a href="#perm">Permissions and notifications</a><a href="#reports">Reports you send</a><a href="#website">This website</a><a href="#security">How we protect it</a><a href="#retain">Retention and deletion</a><a href="#children">Children</a><a href="#changes">Changes</a><a href="#contact">Contact</a>
     </aside>
     <article class="doc">
       <p class="kicker">Legal</p>
@@ -77,7 +77,7 @@
 
       <h2 id="browser">4. In-app browser data</h2>
       <p>The browser tab is a normal web browser, so sites you visit there can set cookies and store site data on your device, and they can see the same request details described in section 2. That data stays in the app's private storage and is not shared with us or anyone else.</p>
-      <p>Two things to know, because they are easy to overlook: JavaScript and site storage are always on in the built-in browser, so scripts run as they would in any browser. And VeloLoad 0.0.1 has <strong>no control to delete a single browsing-history entry or to clear cookies</strong> &mdash; bookmarked pages can be removed, but to erase browsing history and site data today, clear VeloLoad's storage in Android Settings, as described in section 8. We intend to add in-app controls in a later version.</p>
+      <p>Two things to know, because they are easy to overlook: JavaScript and site storage are always on in the built-in browser, so scripts run as they would in any browser. And VeloLoad 0.0.1 has <strong>no control to delete a single browsing-history entry or to clear cookies</strong> &mdash; bookmarked pages can be removed, but to erase browsing history and site data today, clear VeloLoad's storage in Android Settings, as described in section 9. We intend to add in-app controls in a later version.</p>
 
       <h2 id="perm">5. Permissions and notifications</h2>
       <p>VeloLoad requests the narrowest set it needs to move files:</p>
@@ -102,9 +102,19 @@
         <li><strong>Reviews.</strong> If you submit a review through the VeloLoad page, the text you write and the email you sign it with are stored so the review and the developer's reply can be shown on the page once approved.</li>
         <li><strong>Your browser's own storage.</strong> These pages save your theme choice and remember the email you last used, so the site does not ask again. That is stored in your browser and you can clear it there.</li>
       </ul>
-      <p>The site sets no advertising or cross-site tracking cookies and uses no third-party analytics.</p>
+      <p>The site sets no advertising or cross-site tracking cookies, loads no third-party analytics, and never sells or rents the information above.</p>
 
-      <h2 id="retain">8. Retention and deletion</h2>
+      <h2 id="security">8. How we protect what we hold</h2>
+      <p>This covers only the small amount of data that reaches us through the website, because the app itself sends us nothing.</p>
+      <ul>
+        <li><strong>In transit.</strong> These pages and the backend they talk to are served over HTTPS, so anything you submit &mdash; an email address, a ticket, a screenshot &mdash; travels encrypted between your browser and our Azure endpoint. The app's own transfers follow the rules in section 2, which depend on whether you use an HTTPS or HTTP link.</li>
+        <li><strong>At rest.</strong> Website submissions are stored in Azure SQL Database and Azure Blob Storage. Azure encrypts data in both services at rest by default, and the account is private to Native Espresso.</li>
+        <li><strong>Who can reach it.</strong> Access is limited to us, through our own Azure credentials and the desktop tool we use to answer tickets and manage the tester queue. There is no public dashboard, and nothing you submit is shown to other visitors until you approve a review for publication.</li>
+        <li><strong>Who helps us deliver it.</strong> Two email delivery services, <strong>Resend</strong> and <strong>Brevo</strong>, are used to send tester invites and replies, so they process the addresses we ask them to send to. Typeface files on these pages are fetched from Google's font servers, which see the usual request details, including your IP address. Your actual Google Play tester opt-in, and the Play account attached to it, is handled by Google, not us.</li>
+        <li><strong>If something goes wrong.</strong> If a breach ever compromises data submitted through this site, we will notify the affected people by the email they gave us and delete anything that can no longer be protected.</li>
+      </ul>
+
+      <h2 id="retain">9. Retention and deletion</h2>
       <p><strong>On your device.</strong> VeloLoad keeps on-device records until you delete them:</p>
       <ul>
         <li>Delete individual transfers, with the option to remove their files, from the <strong>Queue</strong> and <strong>Files</strong> screens; completed entries can be cleared in bulk.</li>
@@ -116,13 +126,13 @@
       <p><strong>On our side.</strong> Support tickets are kept only as long as needed to resolve your issue. Tester queue registrations, check-in records, and reviews are kept while the closed-testing programme is running. Website-submitted data is deleted on request and, in any case, within 24 months of your last interaction with us. Google Play's own tester records are held by Google, not us.</p>
       <p>To request deletion of anything held on our backend, email <a href="mailto:native.espresso@gmail.com?subject=VeloLoad%20data%20deletion%20request">native.espresso@gmail.com</a> with the subject "Data deletion request" and, if it helps, the email address you used. We delete the submitted messages, contact details, attachments, queue registration, and check-in records on our Azure backend within 30 days and confirm by email. We hold nothing else about you, because the app never sent us anything.</p>
 
-      <h2 id="children">9. Children</h2>
+      <h2 id="children">10. Children</h2>
       <p>VeloLoad is not directed at children under 13 and does not knowingly collect their data. Because the app can reach open BitTorrent swarms and any website you point it at, it is not suitable for use by children.</p>
 
-      <h2 id="changes">10. Changes to this policy</h2>
+      <h2 id="changes">11. Changes to this policy</h2>
       <p>We may update this policy as the app evolves, including when the browser gains in-app history and cookie controls and when any feature starts involving additional data. The effective date above will change, and material changes will be noted in the app's release notes.</p>
 
-      <h2 id="contact">11. Contact</h2>
+      <h2 id="contact">12. Contact</h2>
       <p>Native Espresso &mdash; <a href="mailto:native.espresso@gmail.com">native.espresso@gmail.com</a>. For any privacy question or deletion request, email us; we respond within a reasonable time. You can also reach us through the developer contact listed for VeloLoad on Google Play.</p>
     </article>
   </div>
