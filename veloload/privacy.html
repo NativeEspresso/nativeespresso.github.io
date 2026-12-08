@@ -70,8 +70,8 @@
         <li><strong>A recognisable peer identifier is broadcast.</strong> Each session uses a randomly generated peer ID that begins with the fixed prefix <code>-VL0001-</code>, so trackers and peers can tell the client is VeloLoad. The random part changes per session.</li>
         <li><strong>DHT nodes are contacted directly.</strong> Unless you switch off distributed hash table lookups in Settings, the app also queries public DHT routing nodes &mdash; <code>router.bittorrent.com</code>, <code>dht.transmissionbt.com</code>, <code>router.utorrent.com</code> and <code>dht.aelitis.com</code> &mdash; to find peers when trackers are not enough. These are third-party servers, not ours, and the info hash you are looking up is visible in the query.</li>
         <li><strong>Peers learn about you from other peers.</strong> Peer exchange means a peer you connect to can hand your address to further peers, so your IP can spread through the swarm beyond the trackers and the peers you chose.</li>
-        <li><strong>The app listens for incoming connections.</strong> VeloLoad opens a listening port (51413 by default, changeable in Settings) so other peers can reach you.</li>
-        <li><strong>VeloLoad uploads pieces of what it downloads.</strong> Sharing completed pieces back to other peers is how the protocol works, and your upload totals are part of the announcement above. You can cap upload speed and stop seeding at a share ratio in Settings, but you cannot make torrenting one-way.</li>
+        <li><strong>The app listens for incoming connections.</strong> VeloLoad opens a listening port so other peers can reach you. In this version it is always 51413: Settings shows the number, but there is no control to change it yet.</li>
+        <li><strong>VeloLoad uploads pieces of what it downloads.</strong> Sharing completed pieces back to other peers is how the protocol works, and your upload totals are part of the announcement above. Upload is throttled to 2.0 MB/s in this version, and on the torrent screen you can stop seeding once a share ratio is reached (1.00&times;, 2.00&times; or 5.00&times;, 2.00&times; by default). None of this makes torrenting one-way.</li>
       </ul>
       <p>Anyone watching a swarm can therefore build a picture that links an IP address to specific files over time. If that is unacceptable for your situation, use plain HTTP or HTTPS downloads instead of torrents, turn off DHT, or do not use the torrent feature.</p>
 
@@ -84,7 +84,8 @@
       <ul>
         <li><strong>Network access</strong> to fetch what you request, and network and Wi-Fi state so it can honour the Wi-Fi-only setting and pause cleanly when a connection drops.</li>
         <li><strong>Storage access</strong> on older Android versions to save and open files in the folders you choose. On current Android versions VeloLoad uses the system file picker, so you grant access to the individual folder you pick rather than to your whole device.</li>
-        <li><strong>Notifications</strong> to show transfer progress and completion, and a foreground service with a wake lock so a large transfer can continue while the app is in the background. A scheduling permission lets the overnight download window run.</li>
+        <li><strong>Notifications</strong> to show transfer progress and completion, and a foreground service with a wake lock so a large transfer can continue while the app is in the background. The overnight window is arranged through Android's job scheduler, which needs no permission of its own.</li>
+        <li><strong>One declared permission nothing uses.</strong> The package declares that it would like to know when the device finishes starting up, but this version registers no receiver for that broadcast, so the app starts nothing by itself after a reboot. We list it because the manifest is public and the honest answer is that it is currently unused.</li>
       </ul>
       <p>VeloLoad does <strong>not</strong> request contacts, location, camera, or microphone access, and it has no feature that would need them.</p>
       <p>One consequence worth flagging: transfer notifications include the <strong>file name</strong> &mdash; for example, a completion notice reads "Download complete" followed by that name &mdash; and VeloLoad does not hide that text behind a private lock-screen variant. Anyone holding your unlocked phone or reading your lock screen can see the names of files that finished downloading. Turn off notifications for the app, or lock-screen notifications in Android, if that matters to you.</p>
@@ -130,7 +131,7 @@
       <p>VeloLoad is not directed at children under 13 and does not knowingly collect their data. Because the app can reach open BitTorrent swarms and any website you point it at, it is not suitable for use by children.</p>
 
       <h2 id="changes">11. Changes to this policy</h2>
-      <p>We may update this policy as the app evolves, including when the browser gains in-app history and cookie controls and when any feature starts involving additional data. The effective date above will change, and material changes will be noted in the app's release notes.</p>
+      <p>We may update this policy as the app evolves, including when the browser gains in-app history and cookie controls, when Settings gain a listening-port and upload-speed control, and when any feature starts involving additional data. The effective date above will change, and material changes will be noted in the app's release notes.</p>
 
       <h2 id="contact">12. Contact</h2>
       <p>Native Espresso &mdash; <a href="mailto:native.espresso@gmail.com">native.espresso@gmail.com</a>. For any privacy question or deletion request, email us; we respond within a reasonable time. You can also reach us through the developer contact listed for VeloLoad on Google Play.</p>
