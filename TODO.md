@@ -6,6 +6,12 @@ This file serves as the single source of truth for ongoing development, complete
 
 ## 🟢 1. Completed Work
 
+* [x] **VeloLoad Closed Testing Opened (2026-12-09)**:
+  * Flipped VeloLoad from recruiting to a live cycle: `APP_CONFIG["veloload"]` now reads `androidStatus: ClosedTesting`, `closedTestingStartDate: 2026-12-09T00:00:00Z`, `pill: Active`, and badge `Android: Closed Testing Active (v0.0.1)`, so the hero countdown strip (`data-hero-countdown="veloload"`) ticks real elapsed/remaining days instead of staying hidden.
+  * Reworded the static fallbacks to match: hub card pill `Closed Testing Active`, `/veloload/` platform tag, hero note, and the `#beta-queue` section (kicker **Closed Testing Live**, lede stating the cycle is open now at v0.0.1, milestone 02 marked as the current step). Recruitment stays open during the cycle, so the enrollment widget and both `Join` CTAs are unchanged.
+  * `cloud-client.js` cache-busted to `?v=20261209a` across hub + all three app pages; `AGENT.md` §2/§8, `Agents.md`, and `ROADMAP.md` snapshots updated.
+  * **Still required on the owner's side:** Studio Control Center → **Apps & Links** must set `AndroidStatus = ClosedTesting` and the closed-testing start date, otherwise `GET /api/apps` re-overrides this fallback with the old queue state on every load.
+
 * [x] **Trans-Title Production Graduation, Echo Cleaner Live Cycle & VeloLoad Portal Onboarding (2026-12-07)**:
   * Corrected stale lifecycle copy site-wide: Trans-Title now reads **Published on Google Play (v1.0.21)** with direct store CTAs (`trans-title/index.html` nav + hero + release section), and Echo Cleaner reads **Closed Testing Active** (`androidStatus: ClosedTesting`, cycle start `2026-12-04T00:00:00Z`) so the hero countdown shows real elapsed/remaining days instead of an expired window.
   * Added **VeloLoad** as portfolio App #3: new `veloload/` folder (`index.html`, `privacy.html`, `terms.html`), bespoke `assets/veloload.css` theme (Outfit / Inter / IBM Plex Mono, deep-teal `#101414` ↔ `#F7FAF8` palette), `assets/media/veloload/` brand mark plus six labelled screenshot placeholders, a `product-card-3d` hub row, and an `APP_CONFIG["veloload"]` entry with `androidStatus: TestingQueue` so the tester-enrollment widget is live for recruiting.

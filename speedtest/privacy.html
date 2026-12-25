@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — SpeedTest</title>
+<meta name="description" content="SpeedTest privacy policy: local test history, network measurement diagnostics, permissions, advertising identifiers, third-party services, retention, and deletion.">
+<meta name="theme-color" content="#081214">
+<link rel="icon" href="../assets/media/speedtest/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../assets/speedtest.css?v=20261226">
+<script>(()=>{const t=localStorage.getItem("theme")||(window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t)})();</script>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="nav">
+  <div class="wrap nav-in">
+    <div class="nav-crumbs">
+      <a class="brand brand-parent" href="../index.html" title="Back to Native Espresso Home"><span>Native Espresso</span></a>
+      <span class="crumb-sep">/</span>
+      <a class="brand" href="index.html"><img src="../assets/media/speedtest/icon.svg" width="24" height="24" style="border-radius:6px;object-fit:cover;" alt=""><span>SpeedTest</span></a>
+    </div>
+    <nav class="links" id="menu">
+      <a href="index.html#features">Features</a>
+      <a href="index.html#support">Support</a>
+      <a href="terms.html">Terms</a>
+      <a class="btn btn-sm btn-primary" href="mailto:native.espresso@gmail.com">Contact</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <button class="theme-toggle" aria-label="Toggle theme" title="Toggle light/dark mode"></button>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main class="section legal">
+  <div class="wrap legal-in">
+    <aside class="toc mono" aria-label="On this page">
+      <b>On this page</b>
+      <a href="#summary">Summary</a>
+      <a href="#local">On-device data</a>
+      <a href="#measurement">Network diagnostics</a>
+      <a href="#ads">Advertising &amp; consent</a>
+      <a href="#perm">Permissions</a>
+      <a href="#billing">In-app purchases</a>
+      <a href="#website">This website</a>
+      <a href="#security">Security</a>
+      <a href="#retain">Retention &amp; deletion</a>
+      <a href="#children">Children</a>
+      <a href="#changes">Changes</a>
+      <a href="#contact">Contact</a>
+    </aside>
+    <article class="doc">
+      <p class="kicker">Legal</p>
+      <h1>Privacy Policy</h1>
+      <p class="chip mono">Effective 26 December 2026 · SpeedTest 1.0 for Android (com.espressonative.speed)</p>
+
+      <p>This Privacy Policy applies to <strong>SpeedTest</strong>, an Android network diagnostics app published by <strong>Native Espresso</strong>, and to the SpeedTest pages on this website.</p>
+
+      <p class="lede" id="summary">The short version: your saved test history stays locally on your device, and we do not require an account. Running network tests uses a third-party measurement service that collects network performance, device, and location telemetry. The app also includes Google's advertising and Play Billing libraries for upcoming features (with test IDs only during closed testing).</p>
+
+      <h2 id="local">1. Data stored on your device</h2>
+      <p>When you run a Speed, Video Playback, or VoIP test, SpeedTest saves a summary record (connection type, ping, download/upload speed, bitrate, re-buffer rate, or call setup metrics) in a private file inside the app's local storage on your device so you can view it on the <strong>History</strong> tab. Native Espresso does not operate its own server storing your personal test history.</p>
+
+      <h2 id="measurement">2. Third-party network measurement data</h2>
+      <p>To measure connection speed, latency, jitter, packet loss, video playback readiness, and voice call quality, SpeedTest integrates a third-party network measurement SDK (<strong>Speedchecker Ltd.</strong>). When you run diagnostics using this SDK, the following information may be collected and shared with the measurement provider and its network-analytics partners over encrypted connections:</p>
+      <ul>
+        <li><strong>Location data</strong> (approximate and/or precise location, when permission is granted) to match nearby test servers and analyze regional network performance.</li>
+        <li><strong>Network &amp; performance diagnostics</strong> such as download/upload throughput, latency, jitter, packet loss, ISP/carrier name, Wi-Fi/cellular connection type, and test server details.</li>
+        <li><strong>Device &amp; technical identifiers</strong> such as device manufacturer, model, operating system version, and network-related identifiers.</li>
+      </ul>
+      <p>These measurements are processed for app functionality, diagnostics, and aggregated network-quality analytics under the provider's own privacy practices.</p>
+
+      <h2 id="ads">3. Advertising, identifiers &amp; privacy consent</h2>
+      <p>SpeedTest integrates the <strong>Google Mobile Ads SDK (AdMob)</strong> and Google's <strong>User Messaging Platform (UMP)</strong> to support free access to the app. Pre-release closed-testing builds use Google test ad identifiers only and do not show live production advertisements.</p>
+      <p>When advertising is enabled, Google's SDK may automatically collect and share:</p>
+      <ul>
+        <li><strong>Device or other IDs</strong> (including the Android Advertising ID and App Set ID).</li>
+        <li><strong>Approximate location</strong> (inferred from IP address).</li>
+        <li><strong>App activity</strong> (app interactions, ad views, and taps).</li>
+        <li><strong>App info &amp; performance diagnostics</strong> (crash logs, launch times, and fraud-prevention signals).</li>
+      </ul>
+      <p>For users in the EEA, UK, Switzerland, and applicable US states, consent preferences are managed through Google's certified User Messaging Platform before personalized ads are requested. You can also reset or limit your Android Advertising ID at any time in your device's system settings.</p>
+
+      <h2 id="perm">4. Permissions</h2>
+      <ul>
+        <li><strong>Internet, network state &amp; Wi-Fi state:</strong> Required to run tests and detect whether you are on Wi-Fi or mobile data.</li>
+        <li><strong>Location (approximate/precise) &amp; Nearby Wi-Fi devices:</strong> Used to identify carrier/network details and select nearby test servers. If denied, some network details may show as unavailable.</li>
+        <li><strong>Phone state:</strong> Used by the network measurement library to read basic cellular network details.</li>
+        <li><strong>Microphone &amp; audio settings:</strong> Requested solely to support optional voice call quality diagnostics in the VoIP tab.</li>
+        <li><strong>Advertising ID:</strong> Declared for Google Mobile Ads / analytics compliance.</li>
+        <li><strong>Legacy storage (older Android versions only):</strong> Used only on Android 12 and lower when saving exported result images.</li>
+      </ul>
+
+      <h2 id="billing">5. In-app purchases</h2>
+      <p>Any optional digital purchases (such as a future one-time ad-removal upgrade) are processed securely through <strong>Google Play Billing</strong>. Native Espresso never receives or stores your payment card details.</p>
+
+      <h2 id="website">6. This website</h2>
+      <p>This website stores your preferred light/dark theme in your browser's local storage. It loads fonts from Google Fonts, which receives standard web request data (such as your IP address). If you email us directly for support, we use your email address solely to reply to your inquiry.</p>
+
+      <h2 id="security">7. Data security</h2>
+      <p>Network diagnostics, advertising requests, and purchase transactions are transmitted over encrypted connections (HTTPS/TLS). Please note that no method of electronic transmission or storage is 100% secure.</p>
+
+      <h2 id="retain">8. Retention &amp; deletion</h2>
+      <p>Local test history stays on your device until you clear SpeedTest's storage or uninstall the app in Android Settings. Data collected by third-party providers (Google AdMob, Google Play, or Speedchecker Ltd.) is retained and handled under their respective privacy policies. To request deletion of any support emails or inquiries sent directly to us, email <a href="mailto:native.espresso@gmail.com?subject=SpeedTest%20data%20deletion%20request">native.espresso@gmail.com</a> and we will remove them within 30 days.</p>
+
+      <h2 id="children">9. Children</h2>
+      <p>SpeedTest is not directed at children under 13 and does not knowingly collect personal information from children under 13.</p>
+
+      <h2 id="changes">10. Changes to this policy</h2>
+      <p>We may update this Privacy Policy as SpeedTest evolves (for example, when ad placements, in-app purchases, or new diagnostics launch). The effective date above will reflect the latest revision.</p>
+
+      <h2 id="contact">11. Contact</h2>
+      <p>Native Espresso — <a href="mailto:native.espresso@gmail.com">native.espresso@gmail.com</a>. You can also reach us using the developer contact listed on Google Play.</p>
+    </article>
+  </div>
+</main>
+<footer class="footer"><div class="wrap foot-base mono">© <span id="yr"></span> Native Espresso · <a href="index.html">SpeedTest</a> · <a href="../index.html">All Projects</a> · <a href="terms.html">Terms</a></div></footer>
+<script src="../assets/main.js?v=20261207"></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpeedTest — Clean Network Speed, Video &amp; Call Quality Diagnostics</title>
+<meta name="description" content="SpeedTest measures download, upload, ping, jitter, packet loss, video playback quality, and voice call quality on Android, with local result history. Currently in Google Play closed testing.">
+<meta name="theme-color" content="#081214">
+<meta property="og:title" content="SpeedTest by Native Espresso">
+<meta property="og:description" content="Clean network speed, video playback, and voice call quality tests for Android. Currently in closed testing.">
+<link rel="icon" href="../assets/media/speedtest/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../assets/speedtest.css?v=20261226">
+<link rel="stylesheet" href="../assets/spatial-ui.css?v=20261207">
+<script>(()=>{const t=localStorage.getItem("theme")||(window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t)})();</script>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="top">
+  <div class="wrap nav-in">
+    <div class="nav-crumbs">
+      <a class="brand brand-parent" href="../index.html" title="Back to Native Espresso Home">
+        <span>Native Espresso</span>
+      </a>
+      <span class="crumb-sep">/</span>
+      <a class="brand" href="#top" aria-label="SpeedTest home">
+        <img src="../assets/media/speedtest/icon.svg" width="24" height="24" style="border-radius:6px;object-fit:cover;" alt="">
+        <span>SpeedTest</span>
+      </a>
+    </div>
+    <nav class="links" id="menu" aria-label="Primary">
+      <a href="#features">Features</a>
+      <a href="#status">Status</a>
+      <a href="#support">Support</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a class="btn btn-sm btn-primary" href="mailto:native.espresso@gmail.com?subject=SpeedTest%20Closed%20Testing">Contact</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <button class="theme-toggle" aria-label="Toggle theme" title="Toggle light/dark mode"></button>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="overview">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="orb orb-a" aria-hidden="true"></div>
+    <div class="orb orb-b" aria-hidden="true"></div>
+
+    <div class="wrap hero-split">
+      <div class="hero-identity-col">
+        <div class="app-identity-lockup rise" style="--d:0">
+          <div class="app-icon-medallion">
+            <img src="../assets/media/speedtest/icon.svg" alt="SpeedTest icon">
+          </div>
+          <div class="app-identity-text">
+            <h1 class="app-wordmark is-speedtest">SpeedTest</h1>
+            <span class="app-tagline-pill">
+              <i class="dot dot-green" aria-hidden="true"></i>
+              Network Speed, Video &amp; Call Diagnostics
+            </span>
+          </div>
+        </div>
+
+        <div class="platform-matrix-card rise" style="--d:1" id="status">
+          <div class="pmc-head">
+            <span class="pmc-label">Release Track &amp; Availability</span>
+            <a class="pmc-action" href="#support">Support &amp; FAQ ↓</a>
+          </div>
+          <div class="platforms">
+            <span class="platform-tag active"><b>Android</b> Closed Testing (Pre-Release)</span>
+          </div>
+          <p class="pmc-note">SpeedTest is currently <strong>pre-release software on Google Play closed testing</strong> while polish, dark mode, and settings features are completed. It is not yet publicly available.</p>
+        </div>
+
+        <h2 class="hero-sub-headline rise" style="--d:2">Measure Speed, Video &amp; Voice <span class="grad">Without the Clutter.</span></h2>
+        <p class="lede rise" style="--d:2.5;margin:0 0 22px;">Check your download and upload speeds, latency, jitter, packet loss, video playback readiness, and voice call quality in one clean Android app — with your result history stored locally on your device.</p>
+
+        <div class="hero-cta rise" style="--d:3;margin-top:20px;">
+          <a class="btn btn-primary" href="#features">Explore Diagnostics</a>
+          <a class="btn btn-ghost" href="privacy.html">Privacy Policy</a>
+          <a class="btn btn-ghost" href="terms.html">Terms of Service</a>
+        </div>
+
+        <ul class="chips rise" style="--d:4">
+          <li><i class="dot dot-green"></i>Speed, Video &amp; Voice Tests</li>
+          <li><i class="dot dot-cyan"></i>Local Result History</li>
+          <li><i class="dot dot-amber"></i>Closed Testing · v1.0</li>
+        </ul>
+      </div>
+
+      <div class="hero-stage-col rise" style="--d:1.5">
+        <div class="st-card" style="text-align:center;max-width:340px;margin:0 auto;">
+          <span class="st-pill">Live Preview · Speed Tab</span>
+          <div class="st-disc"><span>Start</span></div>
+          <p class="mono" style="font-size:0.82rem;margin-top:10px;">Download · Upload · Ping · Jitter · Packet Loss</p>
+          <p style="font-size:0.82rem;margin-top:6px;">No ads run during active measurements.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="section">
+    <div class="wrap">
+      <p class="kicker">Diagnostics</p>
+      <h2>Four focused tabs</h2>
+      <div class="st-grid">
+        <article class="st-card">
+          <span class="st-pill">01 · Speed</span>
+          <h3>Connection Speed Test</h3>
+          <p>Measures download speed, upload speed, ping, jitter, and packet loss alongside your connection type, network name, and device details.</p>
+        </article>
+        <article class="st-card">
+          <span class="st-pill">02 · Video</span>
+          <h3>Video Playback Test</h3>
+          <p>Checks real-world streaming throughput, bitrate, startup delay, re-buffer rate, and an overall buffer health rating (Poor to Excellent).</p>
+        </article>
+        <article class="st-card">
+          <span class="st-pill">03 · Voice</span>
+          <h3>Voice Call Quality (VoIP)</h3>
+          <p>Tests call setup time, setup success rate, call completion, duration, and audio payload metrics to diagnose choppy voice calls.</p>
+        </article>
+        <article class="st-card">
+          <span class="st-pill">04 · History</span>
+          <h3>Local Result History</h3>
+          <p>Saves your completed Speed, Video, and VoIP test summaries right on your phone so you can compare connections over time.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="support" class="section">
+    <div class="wrap">
+      <p class="kicker">Support &amp; FAQ</p>
+      <h2>Questions, feedback &amp; policies</h2>
+      <div class="st-grid">
+        <article class="st-card">
+          <h3>Why does the app ask for location?</h3>
+          <p>Location access is used to match your connection with carrier/network details and select nearby test servers during measurements. You can deny location permission, though some network info may be unavailable.</p>
+        </article>
+        <article class="st-card">
+          <h3>Why does VoIP ask for microphone access?</h3>
+          <p>Microphone permission is used exclusively for optional voice call quality diagnostics inside the VoIP tab.</p>
+        </article>
+        <article class="st-card">
+          <h3>Does SpeedTest have ads?</h3>
+          <p>Advertising and an optional one-time ad-removal purchase are planned for future releases. Pre-release closed-testing builds use test ad identifiers only, and no ads run while a test is active.</p>
+        </article>
+        <article class="st-card">
+          <h3>Contact Support</h3>
+          <p>Found a bug during closed testing? Email <a href="mailto:native.espresso@gmail.com?subject=SpeedTest%20Support">native.espresso@gmail.com</a> with your device model, Android version, and a short description.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-base mono">
+    © <span id="yr"></span> Native Espresso · <a href="../index.html">All Projects</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a>
+  </div>
+</footer>
+<script src="../assets/main.js?v=20261207"></script>
+</body>
+</html>

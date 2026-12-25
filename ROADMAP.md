@@ -3,7 +3,7 @@
 > [!IMPORTANT]
 > **Status: PROPOSAL ONLY — NOT IMMEDIATE WORK ITEMS**  
 > **Core Production Priority:** Native mobile and desktop applications (**Trans-Title**, **Echo Cleaner**, and **VeloLoad**) are the primary products. The web portal currently fulfills its primary objectives: hosting Google Play Closed Testing flows, dynamic platform matrices, privacy policies, terms of service, and direct tester communication.  
-> Snapshot as of 2026-12-07: Trans-Title is **live on Google Play at v1.0.21**, Echo Cleaner is **mid Closed Testing** (cycle opened 2026-12-04), and VeloLoad is **recruiting closed testers** at `/veloload/`. Portal status only stays accurate while `dbo.Apps` matches — see AGENT.md §8.
+> Snapshot as of 2026-12-09: Trans-Title is **live on Google Play at v1.0.21**, and Echo Cleaner (**v0.0.1**, opened 2026-12-04) and VeloLoad (**v0.0.1**, opened 2026-12-09) are both **mid Closed Testing**. Portal status only stays accurate while `dbo.Apps` matches — see AGENT.md §8.
 > The items below represent cataloged feedback, low-effort refinements, and future marketing enhancements to be implemented incrementally over time as app releases stabilize.
 
 ---
@@ -23,7 +23,7 @@ flowchart TD
     subgraph Current ["Current Focus (100% Bandwidth)"]
         A["Trans-Title (Published on Google Play · v1.0.21)"]
         B["Echo Cleaner (Closed Testing Active · v0.0.1)"]
-        C["VeloLoad (Recruiting Closed Testers)"]
+        C["VeloLoad (Closed Testing Active · v0.0.1)"]
     end
 
     subgraph ProposedWeb ["Proposed Web Roadmap (Phased Over Time)"]
@@ -79,7 +79,7 @@ flowchart TD
   * Host lightweight WebM/MP4 clips or silent looping UI previews to avoid third-party video tracker bloat.
 * [x] **Public Store Badges & Version Changelogs**:
   * **Done for Trans-Title (v1.0.21):** the enrollment widget now resolves to a direct **Get it on Google Play** install path, and the nav/hero CTAs link to the store listing.
-  * Still open for Echo Cleaner (mid Closed Testing) and VeloLoad (queue) — replace their widgets with Play badges on production approval.
+  * Still open for Echo Cleaner and VeloLoad (both mid Closed Testing) — replace their widgets with Play badges on production approval.
 
 ---
 

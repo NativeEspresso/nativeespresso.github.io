@@ -48,7 +48,7 @@ nativeespresso.github.io/
 │   ├── privacy.html             <-- App-specific Privacy Policy (Google Play requirement)
 │   └── terms.html               <-- App-specific Terms of Service
 │
-├── veloload/                    <-- LEVEL 2: App #3 (VeloLoad — Closed Testing recruiting)
+├── veloload/                    <-- LEVEL 2: App #3 (VeloLoad — Closed Testing active)
 │   ├── index.html               <-- App landing page + tester recruitment queue
 │   ├── privacy.html             <-- App-specific Privacy Policy (Google Play requirement)
 │   └── terms.html               <-- App-specific Terms of Service
@@ -194,7 +194,7 @@ Each supported platform tracks its own independent publication lifecycle status:
   * `iOS`: **`Planning`**
   * `Windows / Others`: **`Planning`**
 * **VeloLoad**:
-  * `Android`: **`Testing Queue / Beta Waitlist`** (Feature-complete, recruiting closed testers at `nativeespresso.github.io/veloload/#beta-queue`; not yet submitted to Play)
+  * `Android`: **`Closed-Testing`** (Live since 9 December 2026, `v0.0.1`; recruitment stays open during the cycle)
   * `Windows / iOS / macOS / Linux`: **`Hidden`** (Not planned — the pill is suppressed rather than shown as "Roadmap")
 * **Captions-Studio (Auto Captions)**: Internal R&D only — not represented on the portal yet. When it graduates, add the folder, an `APP_CONFIG` entry, and a hub card together.
 

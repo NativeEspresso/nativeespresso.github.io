@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="SpeedTest icon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1f1a"/>
+      <stop offset="100%" stop-color="#081214"/>
+    </linearGradient>
+    <linearGradient id="arc" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#78BCFF"/>
+      <stop offset="50%" stop-color="#84FCD8"/>
+      <stop offset="100%" stop-color="#20C997"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="54%" r="44%">
+      <stop offset="0%" stop-color="#84FCD8" stop-opacity="0.34"/>
+      <stop offset="65%" stop-color="#78BCFF" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#081214" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="needle" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FF7E1B"/>
+      <stop offset="100%" stop-color="#ADFFE7"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <circle cx="256" cy="264" r="210" fill="url(#glow)"/>
+  <path d="M126 336 A150 150 0 1 1 386 336" fill="none" stroke="#1f3a34" stroke-width="30" stroke-linecap="round"/>
+  <path d="M126 336 A150 150 0 0 1 372 162" fill="none" stroke="url(#arc)" stroke-width="30" stroke-linecap="round"/>
+  <line x1="256" y1="268" x2="346" y2="178" stroke="url(#needle)" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="256" cy="268" r="22" fill="#84FCD8"/>
+  <circle cx="256" cy="268" r="10" fill="#0b1f1a"/>
+  <rect x="196" y="346" width="120" height="16" rx="8" fill="#20C997" opacity="0.85"/>
+</svg>

@@ -20,10 +20,10 @@ Please refer to the primary guide: [AGENT.md](file:///c:/Projects/Web/Native-Esp
 2. **Multi-Platform Status Matrix**:
    * Platforms: `Android`, `Windows`, `iOS`, `macOS`, `Linux`
    * Lifecycle States: `Published`, `Planning`, `Development`, `Testing Queue / Beta Waitlist`, `Closed-Testing`, `Production Approved`
-   * **Current Matrix** (as of 2026-12-07):
+   * **Current Matrix** (as of 2026-12-09):
      * **Trans-Title**: `Android: Published on Google Play (v1.0.21 · Closed Testing ended)` | `Windows (WinUI 3): Development` | `iOS: Roadmap` | `macOS: Roadmap` | `Linux: Roadmap`
      * **Echo Cleaner**: `Android: Closed Testing Active (v0.0.1 · cycle started 2026-12-04)` | `Windows: Planning` | `iOS: Planning` | `macOS / Linux: Hidden until scheduled`
-     * **VeloLoad**: `Android: Testing Queue — recruiting closed testers` | `Windows / iOS / macOS / Linux: Hidden (not planned)`
+     * **VeloLoad**: `Android: Closed Testing Active (v0.0.1 · cycle started 2026-12-09)` | `Windows / iOS / macOS / Linux: Hidden (not planned)`
    * **The `dbo.Apps` row overrides the static page and the `APP_CONFIG` fallback on every load.** Any status change must be applied in Studio Control Center → Apps & Links too, or visitors keep seeing stale lifecycle state, expired countdowns, and enrollment widgets for already-published apps.
    * **Published apps render as products, not test tracks.** `isPubliclyAvailable()` (`Published` / `ProductionApproved`) swaps the tester version banner for a `Latest Release · vX` changelog with a single Play CTA, and ignores `?checkin=` engagement links entirely. Apps still in queue or closed testing keep the tester flow.
 3. **Strict IP Protection (IP Cloaking Rule)**:

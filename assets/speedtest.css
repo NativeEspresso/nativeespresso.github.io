@@ -1,0 +1,143 @@
+/* ==========================================================================
+   SPEEDTEST — MINT-TO-TEAL DIAGNOSTIC GLASSMORPHISM
+   Layered on veloload.css layout components with SpeedTest DESIGN.md tokens
+   (Mint #84FCD8, Teal #20C997, Deep Accent #0EA97B, Glow Blue #78BCFF &
+   Orange #FF7E1B).
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Righteous&display=swap');
+@import url('veloload.css?v=20261209');
+
+:root {
+  --bg: #081214;
+  --bg-elevated: #0e1c1f;
+  --surface: rgba(16, 31, 33, 0.78);
+  --surface-solid: #102022;
+  --surface-alt: rgba(24, 43, 44, 0.84);
+  --overlay: #182b2c;
+  --scrim: rgba(8, 18, 20, 0.86);
+
+  --cyan: #84fcd8;
+  --blue: #78bcff;
+  --green: #20c997;
+  --magenta: #adffe7;
+  --amber: #ff7e1b;
+  --red: #ff3c26;
+  --primary: #20c997;
+  --accent: #84fcd8;
+
+  --font-logo: "Righteous", "Inter", system-ui, sans-serif;
+  --font-d: "Inter", system-ui, -apple-system, sans-serif;
+  --font-b: "Inter", system-ui, -apple-system, sans-serif;
+  --font-m: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html[data-theme="light"] {
+  --bg: #ffffff;
+  --bg-elevated: #fdfdfd;
+  --surface: rgba(255, 255, 255, 0.88);
+  --surface-solid: #ffffff;
+  --surface-alt: rgba(242, 249, 246, 0.92);
+  --overlay: #ecf6f2;
+  --scrim: rgba(255, 255, 255, 0.88);
+
+  --ink: #454545;
+  --muted: #696969;
+  --muted-strong: #4b4b4b;
+  --line: rgba(69, 69, 69, 0.12);
+  --line-strong: rgba(32, 201, 151, 0.34);
+
+  --cyan: #0ea97b;
+  --blue: #0081ff;
+  --green: #12b081;
+  --magenta: #20c997;
+  --amber: #ff7e1b;
+  --red: #ff3c26;
+  --primary: #20c997;
+  --accent: #0ea97b;
+}
+
+body {
+  background-image:
+    radial-gradient(960px 520px at 86% -6%, rgba(132, 252, 216, 0.16), transparent 62%),
+    radial-gradient(860px 480px at -6% 24%, rgba(120, 188, 255, 0.12), transparent 60%),
+    radial-gradient(760px 460px at 66% 102%, rgba(255, 126, 27, 0.08), transparent 62%);
+}
+
+html[data-theme="light"] body {
+  background-image:
+    radial-gradient(960px 520px at 86% -6%, rgba(132, 252, 216, 0.34), transparent 62%),
+    radial-gradient(860px 480px at -6% 24%, rgba(120, 188, 255, 0.22), transparent 60%),
+    radial-gradient(760px 460px at 66% 102%, rgba(255, 126, 27, 0.14), transparent 62%);
+}
+
+.app-wordmark.is-speedtest {
+  font-family: var(--font-logo);
+  letter-spacing: 0.01em;
+}
+
+.st-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+  margin-top: 26px;
+}
+
+.st-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--rad);
+  padding: 22px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.26s var(--ease-spring), border-color 0.26s ease;
+}
+
+.st-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--line-strong);
+}
+
+.st-card h3 {
+  font-family: var(--font-d);
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.st-card p {
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.st-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 500 12px/1 var(--font-m);
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(32, 201, 151, 0.14);
+  color: var(--cyan);
+  margin-bottom: 12px;
+}
+
+.st-disc {
+  width: 220px;
+  height: 220px;
+  margin: 24px auto 12px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 30% 25%, rgba(132, 252, 216, 0.35), transparent 55%),
+              radial-gradient(circle at 75% 80%, rgba(255, 126, 27, 0.22), transparent 52%),
+              radial-gradient(circle at 20% 82%, rgba(120, 188, 255, 0.24), transparent 55%),
+              var(--surface-solid);
+  border: 2px solid rgba(32, 201, 151, 0.45);
+  box-shadow: 0 24px 60px -24px rgba(32, 201, 151, 0.45);
+}
+
+.st-disc span {
+  font-family: var(--font-logo);
+  font-size: 2rem;
+  color: var(--ink);
+}
