@@ -6,6 +6,12 @@ This file serves as the single source of truth for ongoing development, complete
 
 ## 🟢 1. Completed Work
 
+* [x] **Cadence Landing Page, Hub Card & Tester Queue (2026-12-27)**:
+  * Published `cadence/index.html` (`f9f977f`) plus the hub `product-card-3d` row, footer links and `APP_CONFIG["cadence"]`, so the Play listing's Website field no longer resolves to a 404. Declared `androidStatus: TestingQueue` — the only status that keeps the tester-enrollment form rendering while claiming no live track, no version and no Play link.
+  * Screen art ships as wireframes stamped **AWAITING DEVICE CAPTURE**, and the copy stays IP-cloaked: no engine names, no per-tier pack sizes. The hub line says "on the phone itself" rather than "offline", because pack downloads and ads do need a connection.
+  * Corrected against the shipping app before the store listing goes live: Cadence has **three** accuracy tiers — **Fast, Balanced, Studio** — not the four *Fair / Better / High / Superior* names carried over from Trans-Title. Fixed the landing-page meta description, workflow step 02, the tier grid (now a new `.cols-3`), the hub card, and `assets/media/cadence/02-new-project.svg` (three tiles with the app's own detail lines, Fast selected as the app defaults). `assets/cadence.css` cache-busted to `?v=20261227b` on all three Cadence pages.
+  * **Still required on the owner's side:** the Studio Control Center → **Apps & Links** row for Cadence (the live `dbo.Apps` record overrides this fallback on every load), and flipping `TestingQueue` → `ClosedTesting` with a real start date + `latestVersion` in the same change that rolls the first AAB out.
+
 * [x] **VeloLoad Closed Testing Opened (2026-12-09)**:
   * Flipped VeloLoad from recruiting to a live cycle: `APP_CONFIG["veloload"]` now reads `androidStatus: ClosedTesting`, `closedTestingStartDate: 2026-12-09T00:00:00Z`, `pill: Active`, and badge `Android: Closed Testing Active (v0.0.1)`, so the hero countdown strip (`data-hero-countdown="veloload"`) ticks real elapsed/remaining days instead of staying hidden.
   * Reworded the static fallbacks to match: hub card pill `Closed Testing Active`, `/veloload/` platform tag, hero note, and the `#beta-queue` section (kicker **Closed Testing Live**, lede stating the cycle is open now at v0.0.1, milestone 02 marked as the current step). Recruitment stays open during the cycle, so the enrollment widget and both `Join` CTAs are unchanged.

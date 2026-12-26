@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cadence — Captions cut on your phone, not in a cloud</title>
-<meta name="description" content="Cadence turns the video and audio already on your Android phone into editable captions with real timings, then exports SRT, VTT, LRC or TXT. No account, four accuracy tiers, 30 free minutes a month. Android closed testing queue is open.">
+<meta name="description" content="Cadence turns the video and audio already on your Android phone into editable captions with real timings, then exports SRT, VTT, LRC or TXT. No account, three accuracy tiers, 30 free minutes a month. Android closed testing queue is open.">
 <meta name="theme-color" content="#111214">
 <meta property="og:title" content="Cadence — Captions Studio for Android">
 <meta property="og:description" content="Transcribe a clip on your device, fix the cue text and timings, export SRT, VTT, LRC or TXT. No account. Free, ad-supported.">
 <link rel="icon" href="../assets/media/cadence/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="../assets/cadence.css?v=20261227">
+<link rel="stylesheet" href="../assets/cadence.css?v=20261227b">
 <link rel="stylesheet" href="../assets/spatial-ui.css?v=20261209a">
 <script>(()=>{const t=localStorage.getItem("theme")||(window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t)})();</script>
 </head>
@@ -147,7 +147,7 @@
     <div class="grid cols-split" style="margin-top:30px;">
       <ol class="steps reveal">
         <li><b class="mono">01 ·</b> <span><b>Pick the file.</b> Choose a video or an audio track from the media already on your phone. Cadence reads its length up front, so you know what a run will cost before you start it.</span></li>
-        <li><b class="mono">02 ·</b> <span><b>Choose a tier and a language.</b> Four accuracy tiers, from a quick draft pass to the slowest and most careful one. If that tier's speech pack is not on the device yet, it downloads with visible progress and stays.</span></li>
+        <li><b class="mono">02 ·</b> <span><b>Choose a tier and a language.</b> Three accuracy tiers, from a quick draft pass to the slowest and most careful one. If that tier's speech pack is not on the device yet, it downloads with visible progress and stays.</span></li>
         <li><b class="mono">03 ·</b> <span><b>Transcribe, then fix it.</b> The engine runs on the phone and fills the transcript in as it goes. When it lands, you are in the editor: cue text, start time, end time.</span></li>
         <li><b class="mono">04 ·</b> <span><b>Export the file.</b> SRT, VTT, LRC or TXT written into <em>Download/Cadence</em>, where a file manager, an editor or an upload page can reach it.</span></li>
       </ol>
@@ -218,13 +218,12 @@
       <span class="channel-notch" aria-hidden="true"></span>
       <h2>Pick the trade-off, not a black box</h2>
     </div>
-    <p class="lede reveal">Cadence gives you four tiers on the same project. Higher tiers are more careful with accents, technical words and messy audio, and they take longer. Each tier's pack is downloaded once, with its size shown before it starts, and stays on the device.</p>
+    <p class="lede reveal">Cadence gives you three tiers on the same project — Fast, Balanced and Studio, the names you see in the app. Higher tiers are more careful with accents, technical words and messy audio, and they take longer. Each tier's pack is downloaded once, with its size shown before it starts, and stays on the device.</p>
 
-    <div class="grid cols-4" style="margin-top:30px;">
-      <article class="plan reveal" style="--d:1"><span class="tag">Tier 1</span><h3>Fair</h3><p>A fast pass for talking-head clips and rough drafts you fully intend to clean up by hand.</p></article>
-      <article class="plan reveal" style="--d:1.5"><span class="tag">Tier 2</span><h3>Better</h3><p>The everyday setting for interviews, meetings and screen recordings — a sensible first choice.</p></article>
-      <article class="plan reveal" style="--d:2"><span class="tag">Tier 3</span><h3>High</h3><p>For noisy rooms, strong accents and dense terminology, where a draft tier starts guessing.</p></article>
-      <article class="plan plan-pro reveal" style="--d:2.5"><span class="tag">Tier 4</span><h3>Superior</h3><p>The slowest, most careful pass — for text you want publish-ready with as little fixing as possible.</p></article>
+    <div class="grid cols-3" style="margin-top:30px;">
+      <article class="plan reveal" style="--d:1"><span class="tag">Tier 1</span><h3>Fast</h3><p>A quick pass for talking-head clips and rough drafts you fully intend to clean up by hand.</p></article>
+      <article class="plan reveal" style="--d:1.5"><span class="tag">Tier 2</span><h3>Balanced</h3><p>The everyday setting for interviews, meetings and screen recordings — a sensible first choice.</p></article>
+      <article class="plan plan-pro reveal" style="--d:2"><span class="tag">Tier 3</span><h3>Studio</h3><p>The slowest, most careful pass — for noisy rooms, strong accents and dense terminology, where a quicker tier starts guessing.</p></article>
     </div>
     <p class="muted reveal" style="font-size:.88rem;margin-top:18px;">Higher tiers need a larger pack on the device, so the first run on one costs a download as well as minutes. Cadence shows both before it starts.</p>
   </div>

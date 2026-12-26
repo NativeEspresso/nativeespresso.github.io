@@ -13,16 +13,17 @@
   <rect x="104" y="668" width="70" height="70" rx="18" fill="#4a1d3e"/>
   <rect x="204" y="672" width="420" height="24" rx="12" fill="#e8e6e3" opacity="0.82"/>
   <rect x="204" y="712" width="230" height="18" rx="9" fill="#6f6875"/>
-  <text x="64" y="880" fill="#b8b4bc" font-family="Outfit,system-ui,sans-serif" font-size="34">Accuracy tier</text>
+  <text x="64" y="880" fill="#b8b4bc" font-family="Outfit,system-ui,sans-serif" font-size="34">Accuracy level</text>
   <g>
-    <rect x="64" y="920" width="216" height="150" rx="22" fill="#241a26" stroke="#3a3340" stroke-width="2"/>
-    <text x="172" y="1000" text-anchor="middle" fill="#b8b4bc" font-family="Outfit,system-ui,sans-serif" font-size="32">Fair</text>
-    <rect x="64" y="1100" width="216" height="150" rx="22" fill="#241a26" stroke="#d9a441" stroke-width="4"/>
-    <text x="172" y="1180" text-anchor="middle" fill="#f0c878" font-family="Outfit,system-ui,sans-serif" font-size="32">Better</text>
+    <rect x="64" y="920" width="216" height="150" rx="22" fill="#241a26" stroke="#d9a441" stroke-width="4"/>
+    <text x="172" y="986" text-anchor="middle" fill="#f0c878" font-family="Outfit,system-ui,sans-serif" font-size="32">Fast</text>
+    <text x="172" y="1030" text-anchor="middle" fill="#6f6875" font-family="Space Mono,monospace" font-size="24">Free · 2x</text>
     <rect x="304" y="920" width="216" height="150" rx="22" fill="#241a26" stroke="#3a3340" stroke-width="2"/>
-    <text x="412" y="1000" text-anchor="middle" fill="#b8b4bc" font-family="Outfit,system-ui,sans-serif" font-size="32">High</text>
+    <text x="412" y="986" text-anchor="middle" fill="#b8b4bc" font-family="Outfit,system-ui,sans-serif" font-size="30">Balanced</text>
+    <text x="412" y="1030" text-anchor="middle" fill="#6f6875" font-family="Space Mono,monospace" font-size="24">Free · Clear</text>
     <rect x="544" y="920" width="216" height="150" rx="22" fill="#241a26" stroke="#3a3340" stroke-width="2"/>
-    <text x="652" y="1000" text-anchor="middle" fill="#b8b4bc" font-family="Outfit,system-ui,sans-serif" font-size="30">Superior</text>
+    <text x="652" y="986" text-anchor="middle" fill="#b8b4bc" font-family="Outfit,system-ui,sans-serif" font-size="32">Studio</text>
+    <text x="652" y="1030" text-anchor="middle" fill="#6f6875" font-family="Space Mono,monospace" font-size="24">Best</text>
     <rect x="784" y="920" width="232" height="150" rx="22" fill="#241a26" stroke="#3a3340" stroke-width="2"/>
     <text x="900" y="986" text-anchor="middle" fill="#6f6875" font-family="Space Mono,monospace" font-size="26">size</text>
     <text x="900" y="1030" text-anchor="middle" fill="#58c99f" font-family="Space Mono,monospace" font-size="26">shown</text>

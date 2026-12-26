@@ -431,6 +431,7 @@ html[data-theme="light"] .orb { opacity: 0.22; }
 /* ---- Column helpers (inline-free so they collapse on small screens) ---- */
 .cols-split { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); align-items: start; }
 .cols-2 { grid-template-columns: 1fr 1fr; }
+.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
 /* ---- Steps ---- */
@@ -477,9 +478,9 @@ html[data-theme="light"] .orb { opacity: 0.22; }
     linear-gradient(135deg, var(--cyan), var(--amber), var(--green)) border-box;
   border: 1.5px solid transparent;
 }
-.cols-4 .plan { padding: 24px 22px; }
+.cols-4 .plan, .cols-3 .plan { padding: 24px 22px; }
 .plan h3 { color: var(--ink); }
-.cols-4 .plan p { font-size: 0.9rem; line-height: 1.6; color: var(--muted); }
+.cols-4 .plan p, .cols-3 .plan p { font-size: 0.9rem; line-height: 1.6; color: var(--muted); }
 .plan ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; flex: 1; }
 .plan li { font-size: 0.94rem; color: var(--muted); padding-left: 26px; position: relative; }
 .plan li::before { position: absolute; left: 0; font-weight: 700; }
@@ -573,7 +574,7 @@ html[data-theme="light"] .tag { color: #fff8f2; background: linear-gradient(95de
 .faq details p + p { padding-top: 0; }
 
 @media (max-width: 980px) {
-  .cols-split, .cols-2, .cols-4 { grid-template-columns: 1fr; }
+  .cols-split, .cols-2, .cols-3, .cols-4 { grid-template-columns: 1fr; }
 }
 @media (max-width: 700px) {
   .app-wordmark.is-cadence { font-size: clamp(2rem, 9vw, 2.6rem); }
