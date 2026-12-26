@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Cadence">
+  <defs>
+    <linearGradient id="cadBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5C0F47"/>
+      <stop offset="0.55" stop-color="#3A0A2D"/>
+      <stop offset="1" stop-color="#1B0715"/>
+    </linearGradient>
+    <linearGradient id="cadWave" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#58C99F"/>
+      <stop offset="1" stop-color="#9EF4CF"/>
+    </linearGradient>
+    <linearGradient id="cadBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F0C878"/>
+      <stop offset="1" stop-color="#D9A441"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#cadBg)"/>
+  <rect x="14" y="14" width="484" height="484" rx="104" fill="none" stroke="#D9A441" stroke-opacity="0.22" stroke-width="3"/>
+  <g fill="url(#cadWave)">
+    <rect x="118" y="162" width="26" height="56" rx="13"/>
+    <rect x="164" y="138" width="26" height="104" rx="13"/>
+    <rect x="210" y="112" width="26" height="156" rx="13"/>
+    <rect x="256" y="86" width="26" height="208" rx="13"/>
+    <rect x="302" y="120" width="26" height="140" rx="13"/>
+    <rect x="348" y="146" width="26" height="88" rx="13"/>
+    <rect x="394" y="172" width="26" height="36" rx="13"/>
+  </g>
+  <rect x="118" y="304" width="302" height="42" rx="21" fill="url(#cadBar)"/>
+  <rect x="118" y="366" width="202" height="42" rx="21" fill="#D9A441" fill-opacity="0.62"/>
+</svg>
