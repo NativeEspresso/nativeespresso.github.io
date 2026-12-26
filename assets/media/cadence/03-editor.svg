@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 2280" width="1080" height="2280" role="img" aria-label="Cadence caption and lyrics editor preview placeholder">
+  <defs>
+    <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#100d12"/><stop offset="1" stop-color="#17131a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="2280" fill="url(#scr)"/>
+  <rect width="1080" height="230" fill="#1d1e22"/>
+  <text x="64" y="150" fill="#d9a441" font-family="Outfit,system-ui,sans-serif" font-size="26" letter-spacing="4">CAPTION EDITOR</text>
+  <rect x="64" y="176" width="430" height="26" rx="13" fill="#e8e6e3" opacity="0.78"/>
+  <rect x="64" y="272" width="952" height="180" rx="24" fill="#15121a" stroke="#2c2e34" stroke-width="2"/>
+  <g fill="#58c99f" opacity="0.85">
+    <rect x="104" y="332" width="12" height="60" rx="6"/><rect x="134" y="316" width="12" height="92" rx="6"/>
+    <rect x="164" y="340" width="12" height="44" rx="6"/><rect x="194" y="306" width="12" height="112" rx="6"/>
+    <rect x="224" y="330" width="12" height="64" rx="6"/><rect x="254" y="322" width="12" height="80" rx="6"/>
+    <rect x="284" y="344" width="12" height="36" rx="6"/><rect x="314" y="312" width="12" height="100" rx="6"/>
+    <rect x="344" y="336" width="12" height="52" rx="6"/><rect x="374" y="326" width="12" height="72" rx="6"/>
+    <rect x="404" y="348" width="12" height="28" rx="6"/><rect x="434" y="318" width="12" height="88" rx="6"/>
+    <rect x="464" y="340" width="12" height="44" rx="6"/><rect x="494" y="330" width="12" height="64" rx="6"/>
+  </g>
+  <g fill="#4a1d3e">
+    <rect x="540" y="338" width="12" height="48" rx="6"/><rect x="570" y="326" width="12" height="72" rx="6"/>
+    <rect x="600" y="344" width="12" height="36" rx="6"/><rect x="630" y="320" width="12" height="84" rx="6"/>
+    <rect x="660" y="336" width="12" height="52" rx="6"/><rect x="690" y="348" width="12" height="28" rx="6"/>
+    <rect x="720" y="328" width="12" height="68" rx="6"/><rect x="750" y="342" width="12" height="40" rx="6"/>
+    <rect x="780" y="332" width="12" height="60" rx="6"/><rect x="810" y="346" width="12" height="32" rx="6"/>
+    <rect x="840" y="336" width="12" height="52" rx="6"/><rect x="870" y="350" width="12" height="24" rx="6"/>
+  </g>
+  <rect x="470" y="284" width="4" height="156" fill="#d9a441"/>
+  <text x="64" y="500" fill="#58c99f" font-family="Space Mono,monospace" font-size="28">00:14.220</text>
+  <text x="900" y="500" fill="#6f6875" font-family="Space Mono,monospace" font-size="28">00:18.900</text>
+  <g>
+    <rect x="64" y="544" width="952" height="190" rx="26" fill="#241a26" stroke="#d9a441" stroke-width="4"/>
+    <text x="104" y="614" fill="#d9a441" font-family="Space Mono,monospace" font-size="26">01</text>
+    <rect x="170" y="596" width="700" height="24" rx="12" fill="#e8e6e3" opacity="0.85"/>
+    <rect x="170" y="640" width="540" height="24" rx="12" fill="#e8e6e3" opacity="0.55"/>
+    <rect x="170" y="684" width="300" height="20" rx="10" fill="#6f6875"/>
+  </g>
+  <g>
+    <rect x="64" y="766" width="952" height="164" rx="26" fill="#1d1e22" stroke="#3a3340" stroke-width="2"/>
+    <text x="104" y="830" fill="#6f6875" font-family="Space Mono,monospace" font-size="26">02</text>
+    <rect x="170" y="812" width="620" height="24" rx="12" fill="#e8e6e3" opacity="0.6"/>
+    <rect x="170" y="856" width="420" height="20" rx="10" fill="#6f6875"/>
+  </g>
+  <g>
+    <rect x="64" y="962" width="952" height="164" rx="26" fill="#1d1e22" stroke="#3a3340" stroke-width="2"/>
+    <text x="104" y="1026" fill="#6f6875" font-family="Space Mono,monospace" font-size="26">03</text>
+    <rect x="170" y="1008" width="730" height="24" rx="12" fill="#e8e6e3" opacity="0.6"/>
+    <rect x="170" y="1052" width="360" height="20" rx="10" fill="#6f6875"/>
+  </g>
+  <g>
+    <rect x="64" y="1158" width="952" height="164" rx="26" fill="#1d1e22" stroke="#3a3340" stroke-width="2"/>
+    <text x="104" y="1222" fill="#6f6875" font-family="Space Mono,monospace" font-size="26">04</text>
+    <rect x="170" y="1204" width="560" height="24" rx="12" fill="#e8e6e3" opacity="0.6"/>
+    <rect x="170" y="1248" width="480" height="20" rx="10" fill="#6f6875"/>
+  </g>
+  <rect x="64" y="1900" width="952" height="120" rx="26" fill="#540a41"/>
+  <text x="540" y="1978" text-anchor="middle" fill="#ffe9c9" font-family="Outfit,system-ui,sans-serif" font-size="38" font-weight="700">Play from cue</text>
+  <g transform="translate(540 1620) rotate(-7)">
+    <rect x="-330" y="-64" width="660" height="128" rx="24" fill="#4a1d3e" opacity="0.5" stroke="#d9a441" stroke-width="3" stroke-dasharray="14 10"/>
+    <text x="0" y="-6" text-anchor="middle" fill="#f0c878" font-family="Outfit,system-ui,sans-serif" font-size="40" font-weight="700">AWAITING DEVICE CAPTURE</text>
+    <text x="0" y="42" text-anchor="middle" fill="#b8b4bc" font-family="Outfit,system-ui,sans-serif" font-size="28">Cue text and start and end times, editable</text>
+  </g>
+  <text x="540" y="2160" text-anchor="middle" fill="#4d4654" font-family="Outfit,system-ui,sans-serif" font-size="26">Placeholder · replace with a real screenshot</text>
+</svg>

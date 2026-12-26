@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadence — Captions cut on your phone, not in a cloud</title>
+<meta name="description" content="Cadence turns the video and audio already on your Android phone into editable captions with real timings, then exports SRT, VTT, LRC or TXT. No account, four accuracy tiers, 30 free minutes a month. Android closed testing queue is open.">
+<meta name="theme-color" content="#111214">
+<meta property="og:title" content="Cadence — Captions Studio for Android">
+<meta property="og:description" content="Transcribe a clip on your device, fix the cue text and timings, export SRT, VTT, LRC or TXT. No account. Free, ad-supported.">
+<link rel="icon" href="../assets/media/cadence/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../assets/cadence.css?v=20261227">
+<link rel="stylesheet" href="../assets/spatial-ui.css?v=20261209a">
+<script>(()=>{const t=localStorage.getItem("theme")||(window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t)})();</script>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="top">
+  <div class="wrap nav-in">
+    <div class="nav-crumbs">
+      <a class="brand brand-parent" href="../index.html" title="Back to Native Espresso Home">
+        <span>Native Espresso</span>
+      </a>
+      <span class="crumb-sep">/</span>
+      <a class="brand" href="#top" aria-label="Cadence home">
+        <img src="../assets/media/cadence/icon.svg" width="24" height="24" style="border-radius:6px;object-fit:cover;" alt="">
+        <span>Cadence</span>
+      </a>
+    </div>
+    <nav class="links" id="menu" aria-label="Primary">
+      <a href="#workflow">How It Works</a>
+      <a href="#editor">The Editor</a>
+      <a href="#formats">Exports</a>
+      <a href="#tiers">Accuracy Tiers</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#support">Support &amp; FAQ</a>
+      <a class="btn btn-sm btn-primary" href="#beta-queue">Join Tester Queue</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <button class="theme-toggle" aria-label="Toggle theme" title="Toggle light/dark mode"></button>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="overview">
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="orb orb-a" aria-hidden="true"></div>
+  <div class="orb orb-b" aria-hidden="true"></div>
+
+  <div class="wrap live-testing-top" data-hero-countdown="cadence" hidden></div>
+
+  <div class="wrap hero-split">
+    <div class="hero-identity-col">
+      <div class="app-identity-lockup rise" style="--d:0">
+        <div class="app-icon-medallion">
+          <img src="../assets/media/cadence/icon.svg" alt="Cadence official icon">
+        </div>
+        <div class="app-identity-text">
+          <h1 class="app-wordmark is-cadence">Cadence</h1>
+          <span class="app-tagline-pill">
+            <i class="dot dot-cyan" aria-hidden="true"></i>
+            Captions Studio for Android
+          </span>
+        </div>
+      </div>
+
+      <div class="platform-matrix-card rise" style="--d:1">
+        <div class="pmc-head">
+          <span class="pmc-label">Platforms &amp; Development Status</span>
+          <a class="pmc-action" href="#beta-queue">Join the tester queue ↓</a>
+        </div>
+        <div class="platforms" data-app-platforms="cadence">
+          <span class="platform-tag" data-platform-android hidden><b>Android</b> In Development</span>
+          <span class="platform-tag" data-platform-windows hidden><b>Windows</b> Not Planned</span>
+          <span class="platform-tag" data-platform-ios hidden><b>iOS</b> Roadmap</span>
+          <span class="platform-tag" data-platform-macos hidden><b>macOS</b> Not Planned</span>
+          <span class="platform-tag" data-platform-linux hidden><b>Linux</b> Not Planned</span>
+        </div>
+        <p class="pmc-note">Cadence is an <strong>Android app in closed testing preparation</strong>. Register your email below and the Google Play invite arrives as soon as the first build is open to testers.</p>
+      </div>
+
+      <div data-app-access-banner="cadence" hidden style="margin-bottom:16px;"></div>
+
+      <h2 class="hero-sub-headline rise" style="--d:2">Your clip, your transcript, <span class="grad">your own timings.</span></h2>
+      <p class="lede rise" style="--d:2.5;margin:0 0 22px;">Cadence listens to a video or a song already on your phone, writes the captions with start and end times you can actually edit, and hands you a caption file in your Downloads folder. Nothing to sign into, nothing to queue on a server, and the words stay in your library until you export them.</p>
+
+      <div class="hero-cta rise" style="--d:3;margin-top:20px;">
+        <a class="btn btn-primary" href="#beta-queue">
+          <span>Join the Tester Queue</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#editor">See the Editor</a>
+        <a class="btn btn-ghost" href="#workflow">How It Works</a>
+      </div>
+
+      <ul class="chips rise" style="--d:4">
+        <li><i class="dot dot-green"></i>No account, no sign-in</li>
+        <li><i class="dot dot-cyan"></i>Editable cue timings</li>
+        <li><i class="dot dot-amber"></i>30 free minutes a month</li>
+        <li><i class="dot dot-plum"></i>Free, ad-supported</li>
+      </ul>
+    </div>
+
+    <div class="hero-stage-col rise" style="--d:1.5" data-3d-stage>
+      <div class="stage-3d-wrap">
+        <div class="stage-3d-aura" aria-hidden="true"></div>
+        <div class="phone-3d-frame" title="Click to inspect fullscreen">
+          <div class="phone-3d-screen">
+            <img src="../assets/media/cadence/01-projects.svg" alt="Cadence projects library (screenshot placeholder)">
+            <div class="phone-3d-glare" aria-hidden="true"></div>
+          </div>
+          <div class="phone-3d-badge">
+            <i class="dot dot-cyan" aria-hidden="true"></i>
+            <span>Projects · Tap to Zoom</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-shot-pills" aria-label="Quick app screenshot switcher">
+        <button type="button" class="shot-pill active" data-shot-src="../assets/media/cadence/01-projects.svg" data-shot-label="Cadence — Projects Library">Projects</button>
+        <button type="button" class="shot-pill" data-shot-src="../assets/media/cadence/02-new-project.svg" data-shot-label="Start a project and choose an accuracy tier">New Project</button>
+        <button type="button" class="shot-pill" data-shot-src="../assets/media/cadence/03-editor.svg" data-shot-label="Caption and lyrics editor with cue timings">Editor</button>
+        <button type="button" class="shot-pill" data-shot-src="../assets/media/cadence/04-export.svg" data-shot-label="Export sheet with SRT, VTT, LRC and TXT">Export</button>
+        <button type="button" class="shot-pill" data-shot-src="../assets/media/cadence/05-settings.svg" data-shot-label="Settings, speech packs and monthly allowance">Settings</button>
+      </div>
+      <span class="stage-hint">Screens are labelled placeholders until device captures land · Click device to open lightbox</span>
+    </div>
+  </div>
+</section>
+
+<!-- WORKFLOW -->
+<section id="workflow" class="section" data-accent="plum">
+  <div class="wrap">
+    <p class="kicker reveal">The whole loop</p>
+    <div class="section-title-row reveal">
+      <span class="channel-notch" aria-hidden="true"></span>
+      <h2>Four steps, and none of them send your clip away</h2>
+    </div>
+    <p class="lede reveal">Cadence is built around one job: get a caption file out of a piece of media on the device, with timings you trust. Here is the path through the app, in order.</p>
+
+    <div class="grid cols-split" style="margin-top:30px;">
+      <ol class="steps reveal">
+        <li><b class="mono">01 ·</b> <span><b>Pick the file.</b> Choose a video or an audio track from the media already on your phone. Cadence reads its length up front, so you know what a run will cost before you start it.</span></li>
+        <li><b class="mono">02 ·</b> <span><b>Choose a tier and a language.</b> Four accuracy tiers, from a quick draft pass to the slowest and most careful one. If that tier's speech pack is not on the device yet, it downloads with visible progress and stays.</span></li>
+        <li><b class="mono">03 ·</b> <span><b>Transcribe, then fix it.</b> The engine runs on the phone and fills the transcript in as it goes. When it lands, you are in the editor: cue text, start time, end time.</span></li>
+        <li><b class="mono">04 ·</b> <span><b>Export the file.</b> SRT, VTT, LRC or TXT written into <em>Download/Cadence</em>, where a file manager, an editor or an upload page can reach it.</span></li>
+      </ol>
+
+      <article class="plan reveal" style="align-items:flex-start;">
+        <span class="tag">Honest limits</span>
+        <h3 style="font-size:1.28rem;">What this build does not do yet</h3>
+        <ul style="margin:8px 0 0;">
+          <li class="no">No burn-in — Cadence writes caption files, it does not bake them into an MP4</li>
+          <li class="no">No translation — one language per project; target-language subtitles are on the roadmap</li>
+          <li class="no">No caption styling — font, position and box controls are not in the export yet</li>
+          <li class="no">No phone or tablet app beyond Android — iOS is a roadmap item, not a beta</li>
+        </ul>
+        <p class="muted" style="font-size:.86rem;margin-top:14px;">Transcription and export run on the device. The app is not network-free: speech packs download once per tier, and the ads Cadence shows to stay free contact Google's ad servers.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- EDITOR / FEATURES -->
+<section id="editor" class="section" data-accent="gold">
+  <div class="wrap">
+    <p class="kicker reveal">Where the work happens</p>
+    <div class="section-title-row reveal">
+      <span class="channel-notch" aria-hidden="true"></span>
+      <h2>The editor is the product</h2>
+    </div>
+    <p class="lede reveal">Automatic text is only half of a caption file. Cadence spends most of its design on what you do after the transcript lands.</p>
+
+    <div class="studio-feature-grid" style="margin-top:30px;">
+      <div class="mini-feature-tile reveal" style="--d:1"><h3>Text and timings, both editable</h3><p>Every cue carries a start and an end you can change. Fix a misheard name and nudge the line so it lands with the speech.</p></div>
+      <div class="mini-feature-tile reveal" style="--d:1.5"><h3>Playback against the transcript</h3><p>Listen to the audio while you read the cues, so you are checking the real thing instead of guessing from text alone.</p></div>
+      <div class="mini-feature-tile reveal" style="--d:2"><h3>Captions or lyrics</h3><p>Spoken video and songs are treated as their own kind of project, which is why LRC is a first-class export rather than an afterthought.</p></div>
+      <div class="mini-feature-tile reveal" style="--d:2.5"><h3>A library you can actually manage</h3><p>Projects keep their media reference, language, tier, duration and progress. Open, rename, export or delete them from the Home row menu.</p></div>
+      <div class="mini-feature-tile reveal" style="--d:3"><h3>A visible monthly meter</h3><p>Thirty minutes of transcription a month, shown as minutes left. Each project is counted once, in the month its work ran; unused minutes do not roll over.</p></div>
+      <div class="mini-feature-tile reveal" style="--d:3.5"><h3>Light, dark, and your language</h3><p>A persisted theme that repaints the whole app, and a default language so new projects start where you usually work.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMATS -->
+<section id="formats" class="section" data-accent="green">
+  <div class="wrap">
+    <p class="kicker reveal">What you walk away with</p>
+    <div class="section-title-row reveal">
+      <span class="channel-notch" aria-hidden="true"></span>
+      <h2>Four caption formats, written where you can find them</h2>
+    </div>
+
+    <div class="grid cols-4" style="margin-top:28px;">
+      <article class="card reveal" style="--d:1"><p class="mono" style="color:var(--accent)">SRT</p><h3>SubRip</h3><p>The one that works almost everywhere — desktop editors, players, and the caption upload flow on the big video platforms.</p></article>
+      <article class="card reveal" style="--d:1.5"><p class="mono" style="color:var(--accent)">VTT</p><h3>WebVTT</h3><p>For the web: the format a browser reads in a <code>&lt;track&gt;</code> element, with room for cues a plain SRT cannot carry.</p></article>
+      <article class="card reveal" style="--d:2"><p class="mono" style="color:var(--accent)">LRC</p><h3>Synced lyrics</h3><p>Time-aligned lines for music, the format lyric-aware players expect.</p></article>
+      <article class="card reveal" style="--d:2.5"><p class="mono" style="color:var(--accent)">TXT</p><h3>Plain text</h3><p>The words with no timing attached, for pasting into a description or re-working somewhere else.</p></article>
+    </div>
+
+    <div class="privacy-strip reveal">
+      <b>Where the file lands.</b> On Android 10 and newer, exports are written to <em>Download/Cadence</em> through the system media store, so a file manager and your editor can see them. That folder is outside the app's private storage — check an export before you share it. The full picture, including backups and deletion, is in the <a href="privacy.html">privacy policy</a>.
+    </div>
+  </div>
+</section>
+
+<!-- TIERS -->
+<section id="tiers" class="section" data-accent="amber">
+  <div class="wrap">
+    <p class="kicker reveal">Accuracy tiers</p>
+    <div class="section-title-row reveal">
+      <span class="channel-notch" aria-hidden="true"></span>
+      <h2>Pick the trade-off, not a black box</h2>
+    </div>
+    <p class="lede reveal">Cadence gives you four tiers on the same project. Higher tiers are more careful with accents, technical words and messy audio, and they take longer. Each tier's pack is downloaded once, with its size shown before it starts, and stays on the device.</p>
+
+    <div class="grid cols-4" style="margin-top:30px;">
+      <article class="plan reveal" style="--d:1"><span class="tag">Tier 1</span><h3>Fair</h3><p>A fast pass for talking-head clips and rough drafts you fully intend to clean up by hand.</p></article>
+      <article class="plan reveal" style="--d:1.5"><span class="tag">Tier 2</span><h3>Better</h3><p>The everyday setting for interviews, meetings and screen recordings — a sensible first choice.</p></article>
+      <article class="plan reveal" style="--d:2"><span class="tag">Tier 3</span><h3>High</h3><p>For noisy rooms, strong accents and dense terminology, where a draft tier starts guessing.</p></article>
+      <article class="plan plan-pro reveal" style="--d:2.5"><span class="tag">Tier 4</span><h3>Superior</h3><p>The slowest, most careful pass — for text you want publish-ready with as little fixing as possible.</p></article>
+    </div>
+    <p class="muted reveal" style="font-size:.88rem;margin-top:18px;">Higher tiers need a larger pack on the device, so the first run on one costs a download as well as minutes. Cadence shows both before it starts.</p>
+  </div>
+</section>
+
+<!-- TESTER QUEUE -->
+<section id="beta-queue" class="section" data-accent="plum">
+  <div class="wrap">
+    <p class="kicker reveal">Closed Testing</p>
+    <div class="section-title-row reveal">
+      <span class="channel-notch" aria-hidden="true"></span>
+      <h2>Join the Cadence closed test track</h2>
+    </div>
+    <p class="lede reveal">Cadence is pre-release: some screens are deliberately unfinished, and a bad build can cost you a project. That is exactly what the closed test is for. Register with the email you use for Google Play and the invite goes out when the first build is open.</p>
+
+    <div style="margin-top:26px;">
+      <div data-beta-widget data-app-id="cadence" data-app-name="Cadence"></div>
+    </div>
+
+    <div class="grid cols-2" style="margin-top:24px;">
+      <article class="plan plan-pro reveal" style="align-items:flex-start;">
+        <span class="tag">What testers do</span>
+        <h3 style="font-size:1.3rem;">Try to break the transcript</h3>
+        <ul style="margin:6px 0 0;">
+          <li class="yes">Run a long video and a short song through the same tier</li>
+          <li class="yes">Pause a job, resume it, then cancel it halfway</li>
+          <li class="yes">Edit cue text and timings, export, and open the file in another app</li>
+          <li class="yes">Report anything that costs minutes it should not have</li>
+          <li class="yes">Tell us which tier was worth the wait and which was not</li>
+        </ul>
+        <p class="muted" style="font-size:.84rem;margin-top:12px;">Cadence is rated for adults, so closed testers need to be 18 or over for the opt-in to count.</p>
+      </article>
+
+      <article class="plan reveal" style="align-items:flex-start;">
+        <h3 style="font-size:1.28rem;">Release Milestones</h3>
+        <ol class="steps" style="grid-template-columns:1fr;margin-top:10px;gap:10px;width:100%;">
+          <li style="padding:13px 16px;"><b class="mono">01 ·</b> Android spine landed: pick media, transcribe, edit, export</li>
+          <li style="padding:13px 16px;"><b class="mono">02 ·</b> Closed testing with recruited testers — the track we are preparing now</li>
+          <li style="padding:13px 16px;"><b class="mono">03 ·</b> Burn-in, styling and translation, then a public Google Play release</li>
+        </ol>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="section" data-accent="green">
+  <div class="wrap">
+    <p class="kicker reveal">Community Feedback</p>
+    <div class="section-title-row reveal">
+      <span class="channel-notch" aria-hidden="true"></span>
+      <h2>Cadence Reviews &amp; Studio Replies</h2>
+    </div>
+    <p class="lede reveal">Reviews from testers in the closed cohort, with official developer responses. Approved reviews appear here.</p>
+
+    <div style="margin-top:26px;" class="reveal" data-reviews-widget data-app-id="cadence" data-app-name="Cadence"></div>
+  </div>
+</section>
+
+<!-- SUPPORT & FAQ -->
+<section id="support" class="section" data-accent="plum">
+  <div class="wrap">
+    <div class="support-compact-shell reveal" data-support-portal data-support-scope="cadence" data-expandable="true">
+      <div class="support-compact-bar">
+        <div class="support-compact-copy">
+          <span class="kicker" style="margin-bottom:4px;">Support &amp; FAQ</span>
+          <h3>Stuck on an invite, a run or an export?</h3>
+          <p>Instant guidance for the common cases, or file a ticket with a screenshot and a log.</p>
+        </div>
+        <div class="support-quick-actions">
+          <button type="button" class="support-trigger" data-support-open="troubleshoot">Quick Help</button>
+          <button type="button" class="support-trigger" data-support-open="ticket">Submit Ticket</button>
+          <button type="button" class="support-trigger" data-support-open="lookup">Track Ticket</button>
+          <button type="button" class="support-trigger" data-support-open="faq">FAQ</button>
+        </div>
+      </div>
+
+      <div class="support-drawer" data-support-drawer aria-hidden="true">
+        <div id="issue-alert" data-issue-alert></div>
+
+        <div class="support-drawer-bar">
+          <div class="support-drawer-tabs" role="tablist">
+            <button type="button" class="support-tab" data-support-tab="troubleshoot">Quick Help</button>
+            <button type="button" class="support-tab" data-support-tab="ticket">Submit Ticket</button>
+            <button type="button" class="support-tab" data-support-tab="lookup">Track Ticket</button>
+            <button type="button" class="support-tab" data-support-tab="faq">FAQ</button>
+          </div>
+          <button type="button" class="support-collapse-btn" data-support-close>Collapse ↑</button>
+        </div>
+
+        <!-- PANE 1: QUICK HELP -->
+        <div class="support-pane" data-support-pane="troubleshoot">
+          <p class="muted" style="font-size:0.88rem;margin-bottom:12px;">Pick a Cadence scenario for immediate resolution steps:</p>
+          <div class="symptom-pills" data-symptom-pills></div>
+          <div class="form-row">
+            <label for="issue-category-sel-cd">Common Scenarios:</label>
+            <select id="issue-category-sel-cd" class="form-select" data-issue-category>
+              <option value="">-- Choose an issue for instant tips --</option>
+              <option value="android-install">Android: closed testing invite not opening or not accepting</option>
+              <option value="media-permission">Permissions: no videos or audio listed in the picker</option>
+              <option value="pack-download">Speech pack: download stuck, or the tier is greyed out</option>
+              <option value="quota">Allowance: out of minutes, or a project that charged wrong</option>
+              <option value="export">Export: file missing from Download/Cadence or unreadable elsewhere</option>
+              <option value="app-crash">App crash: startup crash or a transcription that will not finish</option>
+              <option value="general">General: Cadence feedback or questions</option>
+            </select>
+          </div>
+          <div data-dynamic-troubleshooting></div>
+        </div>
+
+        <!-- PANE 2: SUBMIT TICKET -->
+        <div class="support-pane" data-support-pane="ticket">
+          <form data-issue-form>
+            <input type="hidden" name="appId" value="cadence">
+            <input type="hidden" name="appName" value="Cadence">
+            <div class="form-grid-2">
+              <div class="form-row">
+                <label for="sup-email-cd">Your Contact Email:</label>
+                <input type="email" id="sup-email-cd" name="email" required placeholder="name@example.com" class="queue-input" autocomplete="email">
+              </div>
+              <div class="form-row">
+                <label for="sup-platform-cd">Platform / OS:</label>
+                <select id="sup-platform-cd" name="platform" class="form-select">
+                  <option value="Android">Android</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <label for="sup-desc-cd">
+                <span>Issue Description &amp; Device Details:</span>
+                <button type="button" class="btn-auto-spec" data-auto-detect-specs>⚡ Auto-Detect Specs</button>
+              </label>
+              <textarea id="sup-desc-cd" name="description" required placeholder="Device model, Android version, the file type and length, the accuracy tier, what the app did..." class="form-textarea"></textarea>
+            </div>
+            <div class="form-row">
+              <label>Attach Screenshot, Video Clip, or Log (Optional):</label>
+              <div class="file-dropzone" data-file-dropzone>
+                <input type="file" data-file-input style="display:none;" accept="image/*,video/*,.log,.txt">
+                <div class="dropzone-in">
+                  <span class="drop-ico">📎</span>
+                  <span>Drop an error screenshot, screen recording, or log here, or <u>browse</u></span>
+                  <span class="drop-hint">PNG, JPG, MP4, WEBM, TXT up to 15 MB · Attachments are strictly opt-in</span>
+                </div>
+              </div>
+              <div class="file-preview" data-file-preview></div>
+            </div>
+            <p class="muted" style="font-size:0.82rem;margin:2px 0 12px;">Your transcripts stay on your phone. Only what you attach here is transmitted, and only to diagnose the issue you reported — check that a screenshot does not show caption text you did not mean to share.</p>
+            <button type="submit" class="btn btn-primary" style="margin-top:6px;">
+              <span>Submit Issue Report</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </form>
+        </div>
+
+        <!-- PANE 3: TICKET LOOKUP -->
+        <div class="support-pane" data-support-pane="lookup">
+          <p class="muted" style="font-size:0.88rem;margin-bottom:12px;">Enter your ticket reference or email to view recent submissions stored on this device:</p>
+          <form data-lookup-form class="lookup-form">
+            <input type="text" name="ticketQuery" placeholder="Enter Ticket # (e.g. NE-B891A4F2) or your registered email" class="queue-input" style="flex:1;min-width:260px;">
+            <button type="submit" class="btn btn-ghost">Check Status</button>
+          </form>
+          <div data-lookup-result></div>
+        </div>
+
+        <!-- PANE 4: FAQ -->
+        <div class="support-pane" data-support-pane="faq" id="faq">
+          <div class="faq" style="margin-top:0;">
+            <details open><summary>Does Cadence upload my video?</summary><p>No. The clip is decoded and transcribed on your phone, and the caption text is written back to your device. Two things do use the network: the speech pack for a tier you have not used yet, and the advertising that keeps the app free. <a href="privacy.html">The privacy policy</a> lists exactly what leaves the device.</p></details>
+            <details><summary>Do I need an account, or does it phone home?</summary><p>There is nothing to sign into and no Cadence server involved in your work. Cadence keeps projects, transcripts and settings in its own private app storage, which other apps cannot read.</p></details>
+            <details><summary>Why does a run say it will cost minutes?</summary><p>The free allowance is thirty minutes of processed audio per month, counted once per project when inference actually starts. A project longer than what is left will be refused up front rather than cut off halfway. Deleting a project does not refund minutes, and unused minutes do not carry into next month.</p></details>
+            <details><summary>Can it burn captions into the MP4?</summary><p>Not in this build. Cadence writes caption files — SRT, VTT, LRC, TXT — and the video-baked export is still on the roadmap. The bottom bar has the tab, but the job behind it is not finished.</p></details>
+            <details><summary>Does it translate captions?</summary><p>Not yet. A project holds one language, the one you picked when it started. Multi-language subtitle output is planned, and this page will say so when it ships.</p></details>
+            <details><summary>What does it cost?</summary><p>Nothing to install. Cadence is free and ad-supported, with the thirty-minute monthly transcription allowance. There is nothing to purchase in this build.</p></details>
+            <details><summary>How do I get a closed-testing invite?</summary><p>Register on this page with the email address you use for Google Play. When the track opens, the invite link goes to that address. Cadence is rated for adults, so the Play opt-in has to come from an account held by someone 18 or over.</p></details>
+            <details><summary>Why do the screenshots here say placeholder?</summary><p>Because they are wireframes drawn from the app's design, not captures. Real device screenshots replace them as soon as the tested build's screens are worth showing — at which point the labels go away.</p></details>
+            <details><summary>How do I report a problem?</summary><p>Use the Submit Ticket tab here, or email <a href="mailto:native.espresso@gmail.com">native.espresso@gmail.com</a>. We only receive what you explicitly send.</p></details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- BOTTOM DOCK -->
+<nav class="floating-dock" aria-label="Cadence quick navigation">
+  <a class="dock-item active" href="#overview">Overview</a>
+  <a class="dock-item" href="#workflow">Workflow</a>
+  <a class="dock-item" href="#editor">Editor</a>
+  <a class="dock-item" href="#tiers">Tiers</a>
+  <a class="dock-item" href="#beta-queue">Tester Queue</a>
+  <a class="dock-item" href="#reviews">Reviews</a>
+  <a class="dock-item" href="#support">Support &amp; FAQ</a>
+</nav>
+
+<footer class="footer">
+  <div class="wrap foot-in">
+    <div>
+      <a class="brand" href="../index.html"><span>Native Espresso</span></a>
+      <p class="muted">Cadence — captions cut on your phone.<br>Crafted by Native Espresso.</p>
+    </div>
+    <nav aria-label="Footer"><b>Cadence</b><a href="#workflow">How It Works</a><a href="#editor">The Editor</a><a href="#tiers">Accuracy Tiers</a><a href="#beta-queue">Tester Queue</a></nav>
+    <nav aria-label="Legal"><b>Legal</b><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a></nav>
+    <nav aria-label="Contact"><b>Contact</b><a href="mailto:native.espresso@gmail.com">native.espresso@gmail.com</a><a href="#reviews">Reviews</a></nav>
+  </div>
+  <div class="wrap foot-base mono">© <span id="yr"></span> Native Espresso · Cadence · Transcription runs on your device.</div>
+</footer>
+<script src="../assets/main.js?v=20261209a"></script>
+<script src="../assets/cloud-client.js?v=20261227"></script>
+</body>
+</html>

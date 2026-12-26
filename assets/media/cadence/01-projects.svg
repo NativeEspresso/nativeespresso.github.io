@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 2280" width="1080" height="2280" role="img" aria-label="Cadence Projects library screen preview placeholder">
+  <defs>
+    <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#17131a"/><stop offset="1" stop-color="#100d12"/>
+    </linearGradient>
+    <linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#540a41"/><stop offset="1" stop-color="#2a0a22"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="2280" fill="url(#scr)"/>
+  <rect width="1080" height="300" fill="url(#hdr)"/>
+  <rect x="460" y="34" width="160" height="34" rx="17" fill="#000" opacity="0.5"/>
+  <text x="64" y="150" fill="#d9a441" font-family="Outfit,system-ui,sans-serif" font-size="30" letter-spacing="4">CADENCE</text>
+  <text x="64" y="222" fill="#ffffff" font-family="Outfit,system-ui,sans-serif" font-size="66" font-weight="700">Projects</text>
+  <rect x="64" y="356" width="952" height="96" rx="20" fill="#1d1e22" stroke="#3a3340" stroke-width="2"/>
+  <text x="104" y="418" fill="#7d7684" font-family="Outfit,system-ui,sans-serif" font-size="34">Search captions and clips</text>
+  <g>
+    <rect x="64" y="500" width="952" height="212" rx="26" fill="#1d1e22" stroke="#3a3340" stroke-width="2"/>
+    <rect x="104" y="540" width="150" height="132" rx="20" fill="#4a1d3e"/>
+    <rect x="132" y="576" width="94" height="12" rx="6" fill="#d9a441" opacity="0.75"/>
+    <rect x="132" y="600" width="60" height="12" rx="6" fill="#d9a441" opacity="0.45"/>
+    <rect x="286" y="544" width="430" height="26" rx="13" fill="#e8e6e3" opacity="0.82"/>
+    <rect x="286" y="588" width="240" height="18" rx="9" fill="#6f6875"/>
+    <rect x="286" y="634" width="128" height="46" rx="23" fill="#58c99f" opacity="0.18"/>
+    <text x="350" y="666" text-anchor="middle" fill="#58c99f" font-family="Space Mono,monospace" font-size="24">SRT</text>
+    <rect x="430" y="634" width="150" height="46" rx="23" fill="#d9a441" opacity="0.16"/>
+    <text x="505" y="666" text-anchor="middle" fill="#d9a441" font-family="Space Mono,monospace" font-size="24">EN</text>
+    <rect x="596" y="634" width="210" height="46" rx="23" fill="#3a3340"/>
+    <text x="701" y="666" text-anchor="middle" fill="#b8b4bc" font-family="Space Mono,monospace" font-size="24">12:48</text>
+  </g>
+  <g>
+    <rect x="64" y="744" width="952" height="212" rx="26" fill="#1d1e22" stroke="#3a3340" stroke-width="2"/>
+    <rect x="104" y="784" width="150" height="132" rx="20" fill="#2a0a22"/>
+    <rect x="132" y="820" width="94" height="12" rx="6" fill="#58c99f" opacity="0.7"/>
+    <rect x="132" y="844" width="60" height="12" rx="6" fill="#58c99f" opacity="0.4"/>
+    <rect x="286" y="788" width="372" height="26" rx="13" fill="#e8e6e3" opacity="0.82"/>
+    <rect x="286" y="832" width="196" height="18" rx="9" fill="#6f6875"/>
+    <rect x="286" y="878" width="128" height="46" rx="23" fill="#58c99f" opacity="0.18"/>
+    <text x="350" y="910" text-anchor="middle" fill="#58c99f" font-family="Space Mono,monospace" font-size="24">LRC</text>
+    <rect x="430" y="878" width="150" height="46" rx="23" fill="#d9a441" opacity="0.16"/>
+    <text x="505" y="910" text-anchor="middle" fill="#d9a441" font-family="Space Mono,monospace" font-size="24">EN</text>
+    <rect x="596" y="878" width="210" height="46" rx="23" fill="#3a3340"/>
+    <text x="701" y="910" text-anchor="middle" fill="#b8b4bc" font-family="Space Mono,monospace" font-size="24">03:31</text>
+  </g>
+  <g>
+    <rect x="64" y="988" width="952" height="212" rx="26" fill="#1d1e22" stroke="#3a3340" stroke-width="2" stroke-dasharray="16 12"/>
+    <text x="104" y="1090" fill="#6f6875" font-family="Outfit,system-ui,sans-serif" font-size="36">In progress · cue 14 of 82</text>
+    <rect x="104" y="1126" width="872" height="16" rx="8" fill="#2c2e34"/>
+    <rect x="104" y="1126" width="392" height="16" rx="8" fill="#d9a441"/>
+  </g>
+  <g transform="translate(540 1660) rotate(-7)">
+    <rect x="-330" y="-64" width="660" height="128" rx="24" fill="#4a1d3e" opacity="0.45" stroke="#d9a441" stroke-width="3" stroke-dasharray="14 10"/>
+    <text x="0" y="-6" text-anchor="middle" fill="#f0c878" font-family="Outfit,system-ui,sans-serif" font-size="40" font-weight="700">AWAITING DEVICE CAPTURE</text>
+    <text x="0" y="42" text-anchor="middle" fill="#b8b4bc" font-family="Outfit,system-ui,sans-serif" font-size="28">Rename, export and delete from the row menu</text>
+  </g>
+  <rect x="0" y="2110" width="1080" height="170" fill="#15121a" stroke="#2c2e34" stroke-width="2"/>
+  <text x="230" y="2206" text-anchor="middle" fill="#d9a441" font-family="Outfit,system-ui,sans-serif" font-size="34">Projects</text>
+  <text x="540" y="2206" text-anchor="middle" fill="#6f6875" font-family="Outfit,system-ui,sans-serif" font-size="34">Burn</text>
+  <text x="850" y="2206" text-anchor="middle" fill="#6f6875" font-family="Outfit,system-ui,sans-serif" font-size="34">Settings</text>
+  <text x="540" y="2064" text-anchor="middle" fill="#4d4654" font-family="Outfit,system-ui,sans-serif" font-size="26">Placeholder · replace with a real screenshot</text>
+</svg>

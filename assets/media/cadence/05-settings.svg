@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 2280" width="1080" height="2280" role="img" aria-label="Cadence settings and speech pack downloads preview placeholder">
+  <defs>
+    <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#100d12"/><stop offset="1" stop-color="#17131a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="2280" fill="url(#scr)"/>
+  <rect width="1080" height="230" fill="#1d1e22"/>
+  <text x="64" y="150" fill="#d9a441" font-family="Outfit,system-ui,sans-serif" font-size="26" letter-spacing="4">SETTINGS</text>
+  <rect x="64" y="176" width="300" height="26" rx="13" fill="#e8e6e3" opacity="0.78"/>
+  <text x="64" y="316" fill="#b8b4bc" font-family="Outfit,system-ui,sans-serif" font-size="32">Speech packs</text>
+  <g>
+    <rect x="64" y="356" width="952" height="150" rx="24" fill="#1d1e22" stroke="#3a3340" stroke-width="2"/>
+    <rect x="104" y="398" width="240" height="24" rx="12" fill="#e8e6e3" opacity="0.8"/>
+    <rect x="104" y="440" width="150" height="18" rx="9" fill="#6f6875"/>
+    <rect x="780" y="404" width="196" height="56" rx="28" fill="#58c99f" opacity="0.2"/>
+    <text x="878" y="442" text-anchor="middle" fill="#58c99f" font-family="Outfit,system-ui,sans-serif" font-size="26">Ready</text>
+  </g>
+  <g>
+    <rect x="64" y="536" width="952" height="150" rx="24" fill="#1d1e22" stroke="#d9a441" stroke-width="3"/>
+    <rect x="104" y="578" width="210" height="24" rx="12" fill="#e8e6e3" opacity="0.8"/>
+    <rect x="104" y="620" width="600" height="16" rx="8" fill="#2c2e34"/>
+    <rect x="104" y="620" width="376" height="16" rx="8" fill="#d9a441"/>
+    <text x="878" y="620" text-anchor="middle" fill="#f0c878" font-family="Space Mono,monospace" font-size="26">62%</text>
+  </g>
+  <g>
+    <rect x="64" y="716" width="952" height="150" rx="24" fill="#1d1e22" stroke="#3a3340" stroke-width="2"/>
+    <rect x="104" y="758" width="270" height="24" rx="12" fill="#e8e6e3" opacity="0.6"/>
+    <rect x="104" y="800" width="180" height="18" rx="9" fill="#6f6875"/>
+    <rect x="742" y="764" width="234" height="56" rx="28" fill="#540a41"/>
+    <text x="859" y="802" text-anchor="middle" fill="#ffe9c9" font-family="Outfit,system-ui,sans-serif" font-size="26">Download</text>
+  </g>
+  <text x="64" y="944" fill="#b8b4bc" font-family="Outfit,system-ui,sans-serif" font-size="32">Preferences</text>
+  <g>
+    <rect x="64" y="984" width="952" height="140" rx="24" fill="#1d1e22" stroke="#3a3340" stroke-width="2"/>
+    <rect x="104" y="1030" width="300" height="24" rx="12" fill="#e8e6e3" opacity="0.7"/>
+    <rect x="104" y="1072" width="180" height="18" rx="9" fill="#6f6875"/>
+    <rect x="836" y="1030" width="140" height="60" rx="30" fill="#4a1d3e"/>
+    <circle cx="946" cy="1060" r="24" fill="#d9a441"/>
+  </g>
+  <g>
+    <rect x="64" y="1154" width="952" height="140" rx="24" fill="#1d1e22" stroke="#3a3340" stroke-width="2"/>
+    <rect x="104" y="1200" width="260" height="24" rx="12" fill="#e8e6e3" opacity="0.7"/>
+    <rect x="104" y="1242" width="220" height="18" rx="9" fill="#6f6875"/>
+    <rect x="790" y="1200" width="186" height="60" rx="18" fill="#241a26" stroke="#3a3340" stroke-width="2"/>
+    <text x="883" y="1240" text-anchor="middle" fill="#b8b4bc" font-family="Outfit,system-ui,sans-serif" font-size="26">English</text>
+  </g>
+  <text x="64" y="1382" fill="#b8b4bc" font-family="Outfit,system-ui,sans-serif" font-size="32">This month</text>
+  <rect x="64" y="1422" width="952" height="170" rx="24" fill="#241a26" stroke="#3a3340" stroke-width="2"/>
+  <rect x="104" y="1470" width="872" height="18" rx="9" fill="#2c2e34"/>
+  <rect x="104" y="1470" width="524" height="18" rx="9" fill="#58c99f"/>
+  <text x="104" y="1546" fill="#58c99f" font-family="Space Mono,monospace" font-size="30">18 / 30 min left</text>
+  <text x="976" y="1546" text-anchor="end" fill="#6f6875" font-family="Outfit,system-ui,sans-serif" font-size="26">resets monthly</text>
+  <g transform="translate(540 1800) rotate(-6)">
+    <rect x="-330" y="-64" width="660" height="128" rx="24" fill="#4a1d3e" opacity="0.5" stroke="#d9a441" stroke-width="3" stroke-dasharray="14 10"/>
+    <text x="0" y="-6" text-anchor="middle" fill="#f0c878" font-family="Outfit,system-ui,sans-serif" font-size="40" font-weight="700">AWAITING DEVICE CAPTURE</text>
+    <text x="0" y="42" text-anchor="middle" fill="#b8b4bc" font-family="Outfit,system-ui,sans-serif" font-size="28">Each pack shows its size before it downloads</text>
+  </g>
+  <text x="540" y="2064" text-anchor="middle" fill="#4d4654" font-family="Outfit,system-ui,sans-serif" font-size="26">Placeholder · replace with a real screenshot</text>
+</svg>

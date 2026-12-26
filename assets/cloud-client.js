@@ -526,6 +526,30 @@
       latestReleaseNotes: "Initial closed-testing release with Speed, Video Playback, VoIP call quality, and local History tabs.",
       latestUpdatePublishedAt: null,
       pill: "Testing"
+    },
+    "cadence": {
+      name: "Cadence",
+      pageUrl: "cadence/",
+      subtitle: "On-Device Captions Studio",
+      badge: "Android: Closed Testing Queue (Pre-Release) · iOS: Roadmap",
+      androidStatus: "TestingQueue",
+      windowsStatus: "Hidden",
+      iosStatus: "Roadmap",
+      macosStatus: "Hidden",
+      linuxStatus: "Hidden",
+      accent: "var(--cyan, #d9a441)",
+      platforms: ["Android (Closed Testing Queue)"],
+      joinWebUrl: null,
+      joinAndroidUrl: null,
+      closedTestingStartDate: null,
+      closedTestingDays: 14,
+      statusMessage: "The first Cadence build has not been uploaded to Google Play yet. Register here and the closed-testing invite arrives by email as soon as the track opens. Cadence is rated for adults, so testers need to be 18 or over.",
+      microsoftStoreUrl: null,
+      windowsWingetId: null,
+      latestVersion: null,
+      latestReleaseNotes: null,
+      latestUpdatePublishedAt: null,
+      pill: "Queue"
     }
   };
 
