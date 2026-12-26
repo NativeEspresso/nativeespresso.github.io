@@ -233,6 +233,11 @@ Publicly documenting our exact stack (e.g., specific open-source neural checkpoi
 ### Forbidden Words in Public User-Facing Text:
 * **DO NOT USE**: `FFmpeg`, `ONNX`, `ONNX Runtime`, `DeepFilterNet`, `Whisper`, `GGML`, `tiny-q5`, `base-q5`, `small-q5`, `medium-q5`, `ML Kit`, `JNI`, `16kHz PCM`, `Librosa`, `PyTorch`.
 
+### Numbers Are Identifiers Too
+Naming the stack is not the only way to disclose it. **Never publish per-tier model-pack sizes, file names, hashes, or download hosts** on any page. An exact size set maps one-to-one onto specific quantized checkpoints and identifies the engine as reliably as the forbidden words above — a draft Cadence legal page once listed "31 MB, 55 MB, 181 MB", which alone was enough to recognise the tiers. The app may show a pack's size, because the user needs to know what is about to hit their storage; the website says only that packs run "from tens of megabytes up to a couple of hundred, shown in-app before download".
+
+The same discipline applies to screenshots and showcase copy: describe what the feature does for the user, never what runs underneath it.
+
 ### Permitted User-Facing Proprietary Terms:
 Replace all technical implementation details with benefit-driven, high-level, proprietary phrasing:
 * *Instead of "FFmpeg DSP"* → **"Studio-Grade Audio Engine"** or **"Hardware-Accelerated DSP Pipeline"**

@@ -28,6 +28,7 @@ Please refer to the primary guide: [AGENT.md](file:///c:/Projects/Web/Native-Esp
    * **Published apps render as products, not test tracks.** `isPubliclyAvailable()` (`Published` / `ProductionApproved`) swaps the tester version banner for a `Latest Release · vX` changelog with a single Play CTA, and ignores `?checkin=` engagement links entirely. Apps still in queue or closed testing keep the tester flow.
 3. **Strict IP Protection (IP Cloaking Rule)**:
    * **NEVER** expose internal library names or models (`FFmpeg`, `ONNX`, `DeepFilterNet`, `Whisper`, `GGML`, `ML Kit`, `JNI`, etc.) in public user-facing text.
+   * **Numbers count as disclosure**: never publish per-tier model sizes, file names, hashes, or download hosts. An exact size set identifies the underlying checkpoints as clearly as naming them. Keep sizes in the app, where the user needs them before a download; on the site say "from tens of megabytes up to a couple of hundred, shown in-app".
    * Always use proprietary, benefit-driven terms (e.g. *Proprietary On-Device Neural Engine*, *Hardware-Accelerated DSP*, *4-Tier Speech Accuracy*).
    * Only promise behaviour the consumer app source actually implements (e.g. VeloLoad has no boot receiver, so no "resumes after reboot" claim).
 4. **Modular Styling Systems**:
